@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment: { MARIADB_DATABASE: wp, MARIADB_USER: wp, MARIADB_PASSWORD: wp, MARIADB_ROOT_PASSWORD: root }
+  wp:
+    image: wordpress:php8.2-apache
+    depends_on: [db]
+    ports: ["8089:80"]
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp }
+    volumes:
+      - wpdata:/var/www/html
+      - ./wp-secure-site:/var/www/html/wp-content/themes/wp-secure-site
+      - ./wp-secure-scanner:/var/www/html/wp-content/plugins/wp-secure-scanner
+      - ./bin:/seed
+  cli:
+    image: wordpress:cli-php8.2
+    depends_on: [wp]
+    user: "33:33"
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp }
+    volumes:
+      - wpdata:/var/www/html
+      - ./wp-secure-site:/var/www/html/wp-content/themes/wp-secure-site
+      - ./wp-secure-scanner:/var/www/html/wp-content/plugins/wp-secure-scanner
+      - ./bin:/seed
+volumes: { wpdata: {} }

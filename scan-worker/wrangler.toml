@@ -1,0 +1,5 @@
+name = "wps-scan"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+routes = [ { pattern = "scan.aladdinpop.com", custom_domain = true } ]
+# secret: npx wrangler secret put WPS_SECRET

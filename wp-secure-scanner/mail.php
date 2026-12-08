@@ -1,0 +1,99 @@
+<?php
+/** Brevo transactional email (free plan), with a 280/day cap and log fallback. Key from wp-admin or BREVO_API_KEY. */
+defined( 'ABSPATH' ) || exit;
+
+const WPS_MAIL_CAP = 280;
+
+function wps_brevo_key() {
+	return defined( 'BREVO_API_KEY' ) ? BREVO_API_KEY : (string) get_option( 'wps_brevo_key', '' );
+}
+
+function wps_mail_log( $to, $subject, $status ) {
+	$log   = (array) get_option( 'wps_mail_log', array() );
+	$log[] = array( current_time( 'mysql' ), md5( strtolower( $to ) ), $subject, $status );
+	update_option( 'wps_mail_log', array_slice( $log, -200 ), false );
+}
+
+/** Returns 'sent', 'capped', 'no_key' or 'failed'. Never throws. */
+function wps_send_mail( $to, $subject, $text ) {
+	$day   = gmdate( 'Ymd' );
+	$count = get_option( 'wps_mail_count', array( 'day' => $day, 'n' => 0 ) );
+	if ( $count['day'] !== $day ) {
+		$count = array( 'day' => $day, 'n' => 0 );
+	}
+	if ( $count['n'] >= WPS_MAIL_CAP ) {
+		wps_mail_log( $to, $subject, 'capped' );
+		return 'capped';
+	}
+	$payload = array(
+		'sender'      => array( 'name' => 'WP Secure', 'email' => get_option( 'wps_mail_from', get_option( 'admin_email' ) ) ),
+		'to'          => array( array( 'email' => $to ) ),
+		'subject'     => $subject,
+		'textContent' => $text,
+	);
+	$key = wps_brevo_key();
+	if ( defined( 'WPS_WORKER_URL' ) && defined( 'WPS_WORKER_SECRET' ) && get_option( 'wps_mail_via_worker' ) ) {
+		$res = wp_remote_post( trailingslashit( WPS_WORKER_URL ) . 'mail', array( 'timeout' => 15, 'headers' => array( 'Content-Type' => 'application/json', 'X-WPS-Secret' => WPS_WORKER_SECRET ), 'body' => wp_json_encode( $payload ) ) );
+	} elseif ( '' === $key ) {
+		wps_mail_log( $to, $subject, 'no_key' );
+		return 'no_key';
+	} else {
+		$res = wp_remote_post( 'https://api.brevo.com/v3/smtp/email', array( 'timeout' => 15, 'headers' => array( 'api-key' => $key, 'Content-Type' => 'application/json', 'accept' => 'application/json' ), 'body' => wp_json_encode( $payload ) ) );
+	}
+	$ok = ! is_wp_error( $res ) && wp_remote_retrieve_response_code( $res ) < 300;
+	if ( $ok ) {
+		++$count['n'];
+		update_option( 'wps_mail_count', $count, false );
+	}
+	wps_mail_log( $to, $subject, $ok ? 'sent' : 'failed:' . ( is_wp_error( $res ) ? $res->get_error_code() : wp_remote_retrieve_response_code( $res ) ) );
+	return $ok ? 'sent' : 'failed';
+}
+
+add_action( 'admin_menu', function () {
+	add_options_page( 'WP Secure', 'WP Secure', 'manage_options', 'wps-settings', 'wps_settings_page' );
+} );
+
+function wps_settings_page() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$msg = '';
+	if ( isset( $_POST['wps_save'] ) && check_admin_referer( 'wps_settings' ) ) {
+		$k = trim( sanitize_text_field( wp_unslash( $_POST['wps_brevo_key'] ?? '' ) ) );
+		if ( '' !== $k && false === strpos( $k, '•' ) ) {
+			update_option( 'wps_brevo_key', $k, false );
+		}
+		if ( ! empty( $_POST['wps_clear_key'] ) ) {
+			delete_option( 'wps_brevo_key' );
+		}
+		update_option( 'wps_mail_from', sanitize_email( wp_unslash( $_POST['wps_mail_from'] ?? '' ) ) );
+		update_option( 'wps_mail_via_worker', empty( $_POST['wps_mail_via_worker'] ) ? 0 : 1 );
+		$msg = 'Saved.';
+	}
+	if ( isset( $_POST['wps_test'] ) && check_admin_referer( 'wps_settings' ) ) {
+		$msg = 'Test email: ' . wps_send_mail( wp_get_current_user()->user_email, 'WP Secure test email', 'Brevo is connected.' );
+	}
+	$key    = wps_brevo_key();
+	$masked = $key ? str_repeat( '•', 8 ) . substr( $key, -4 ) : '';
+	$count  = get_option( 'wps_mail_count', array( 'day' => '', 'n' => 0 ) );
+	$today  = gmdate( 'Ymd' ) === $count['day'] ? $count['n'] : 0;
+	echo '<div class="wrap"><h1>WP Secure</h1>' . ( $msg ? '<div class="notice notice-info"><p>' . esc_html( $msg ) . '</p></div>' : '' ) . '<form method="post">';
+	wp_nonce_field( 'wps_settings' );
+	echo '<table class="form-table"><tr><th>Brevo API key</th><td>';
+	if ( defined( 'BREVO_API_KEY' ) ) {
+		echo 'Set in wp-config.php (' . esc_html( $masked ) . ')';
+	} else {
+		echo '<input type="password" name="wps_brevo_key" class="regular-text" autocomplete="off" placeholder="' . esc_attr( $masked ?: 'paste key' ) . '"> <label><input type="checkbox" name="wps_clear_key"> remove</label>';
+	}
+	echo '</td></tr><tr><th>From address</th><td><input type="email" name="wps_mail_from" class="regular-text" value="' . esc_attr( get_option( 'wps_mail_from', '' ) ) . '"><p class="description">Must be a sender verified in Brevo.</p></td></tr>';
+	echo '<tr><th>Send via Cloudflare Worker</th><td><label><input type="checkbox" name="wps_mail_via_worker" ' . checked( (bool) get_option( 'wps_mail_via_worker' ), true, false ) . '> Use if this host blocks outbound HTTP (key then lives as a Worker secret).</label></td></tr>';
+	echo '<tr><th>Sent today</th><td>' . (int) $today . ' / ' . (int) WPS_MAIL_CAP . '</td></tr></table>';
+	submit_button( 'Save', 'primary', 'wps_save', false );
+	echo ' ';
+	submit_button( 'Send test email', 'secondary', 'wps_test', false );
+	echo '</form><h2>Recent mail log</h2><table class="widefat"><tr><th>Time</th><th>To (hash)</th><th>Subject</th><th>Status</th></tr>';
+	foreach ( array_reverse( (array) get_option( 'wps_mail_log', array() ) ) as $l ) {
+		echo '<tr><td>' . esc_html( implode( '</td><td>', array_map( 'strval', $l ) ) ) . '</td></tr>';
+	}
+	echo '</table></div>';
+}

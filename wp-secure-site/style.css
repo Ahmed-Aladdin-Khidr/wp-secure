@@ -1,0 +1,33 @@
+/*
+Theme Name: WP Secure
+Description: Block theme for a WordPress security agency. Clean-room, GPL.
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+Text Domain: wp-secure
+*/
+:root{--wps-navy:#0b1426;--wps-ink:#0f1b33;--wps-green:#19d38a;--wps-muted:#8a97b3}
+body{-webkit-font-smoothing:antialiased}
+.wps-hero{background:radial-gradient(1200px 500px at 80% -10%,#1d3a7a55,transparent),linear-gradient(160deg,#0b1426,#101f3d);color:#e8eefc}
+.wps-hero h1{letter-spacing:-.02em;line-height:1.05}
+.wps-hero .wps-kicker{color:var(--wps-green);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+.wps-trust{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.9rem;color:#b7c3dd}
+.wps-trust span:before{content:"✓ ";color:var(--wps-green);font-weight:700}
+.wps-card{background:#fff;border:1px solid #e3e8f2;border-radius:14px;padding:1.75rem;box-shadow:0 10px 30px -18px #0b142655;transition:transform .2s}
+.wps-card:hover{transform:translateY(-3px)}
+.wps-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin:2rem 0}
+.wps-plan{position:relative;display:flex;flex-direction:column}
+.wps-plan.is-featured{border:2px solid var(--wps-green);box-shadow:0 18px 40px -20px #19d38a88}
+.wps-plan .wps-badge-top{position:absolute;top:-12px;left:1.5rem;background:var(--wps-green);color:#04140c;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:20px}
+.wps-plan .wps-price{font-size:2.4rem;font-weight:800;color:var(--wps-ink)}
+.wps-plan .wps-price small{font-size:.95rem;font-weight:500;color:var(--wps-muted)}
+.wps-plan ul{list-style:none;padding:0;margin:1rem 0 1.5rem;flex:1}
+.wps-plan li{padding:.35rem 0;border-bottom:1px dashed #e3e8f2}
+.wps-plan li:before{content:"✓  ";color:#0a9d63;font-weight:700}
+.wps-plan a.wps-go{display:block;text-align:center;background:var(--wps-ink);color:#fff;padding:.8rem;border-radius:8px;text-decoration:none;font-weight:600}
+.wps-plan.is-featured a.wps-go{background:var(--wps-green);color:#04140c}
+.wps-quote{font-style:italic}
+.wps-sample{font-size:.75rem;color:var(--wps-muted);text-transform:uppercase;letter-spacing:.08em}
+.wp-block-button__link{transition:filter .15s}.wp-block-button__link:hover{filter:brightness(1.1)}
+.wp-site-blocks>*,main.wp-block-post-content>.alignfull:first-child{margin-block-start:0}main.wp-block-post-content>.alignfull{margin-block-start:0}
