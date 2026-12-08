@@ -32,19 +32,31 @@ function wps_store_cid( $post_id, $r = null ) {
 	}
 }
 
+function wps_ga_id() {
+	$id = defined( 'WPS_GA_ID' ) ? WPS_GA_ID : get_option( 'wps_ga_id', 'G-EHXT2SKFGH' );
+	return preg_match( '/^G-[A-Z0-9]+$/', $id ) ? $id : '';
+}
+
 add_action( 'wp_head', function () {
-	$id = wps_gtm_id();
-	if ( ! $id ) {
+	$gtm = wps_gtm_id();
+	$ga  = wps_ga_id();
+	if ( ! $gtm && ! $ga ) {
 		return;
 	}
 	$uid = wps_ga_uid();
 	echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
 		. "gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});"
-		. ( $uid ? "dataLayer.push({user_id:'" . esc_js( $uid ) . "'});" : '' )
-		. "window.wpsTrack=function(e,p){p=p||{};p.event=e;if(window.wpsUid)p.user_id=window.wpsUid;dataLayer.push(p);};window.wpsUid='" . esc_js( $uid ) . "';"
+		. "window.wpsUid='" . esc_js( $uid ) . "';"
+		. ( $gtm
+			? ( $uid ? "dataLayer.push({user_id:'" . esc_js( $uid ) . "'});" : '' ) . "window.wpsTrack=function(e,p){p=p||{};p.event=e;if(window.wpsUid)p.user_id=window.wpsUid;dataLayer.push(p);};"
+			: "gtag('js',new Date());gtag('config','" . esc_js( $ga ) . "'" . ( $uid ? ",{user_id:'" . esc_js( $uid ) . "'}" : '' ) . ");window.wpsTrack=function(e,p){p=p||{};if(window.wpsUid){p.user_id=window.wpsUid;gtag('set',{user_id:window.wpsUid});}gtag('event',e,p);};" )
 		. "window.wpsCid=function(){var m=document.cookie.match(/_ga=GA\\d\\.\\d\\.(\\d+\\.\\d+)/);return m?m[1]:'';};"
 		. "document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-cta],.wp-block-button__link');if(a)wpsTrack('cta_click',{cta_text:(a.dataset.cta||a.textContent||'').trim().slice(0,60),link_url:a.href||''});});</script>\n";
-	echo "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" . esc_js( $id ) . "');</script>\n";
+	if ( $gtm ) {
+		echo "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" . esc_js( $gtm ) . "');</script>\n";
+	} else {
+		echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr( $ga ) . '"></script>' . "\n";
+	}
 }, 1 );
 
 add_action( 'wp_body_open', function () {
@@ -60,6 +72,7 @@ add_filter( 'manage_users_custom_column', function ( $v, $col, $uid ) { return '
 
 // Settings: Settings > Aladdin Secure tracking.
 add_action( 'admin_init', function () {
+	register_setting( 'general', 'wps_ga_id', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ) );
 	register_setting( 'general', 'wps_gtm_id', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ) );
 	add_settings_field( 'wps_gtm_id', 'GTM container id', function () {
 		echo '<input name="wps_gtm_id" value="' . esc_attr( get_option( 'wps_gtm_id', '' ) ) . '" placeholder="GTM-XXXXXXX">';
