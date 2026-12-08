@@ -7,7 +7,7 @@
   "color": { "palette": [
    { "slug": "navy", "name": "Navy", "color": "#0b1426" },
    { "slug": "ink", "name": "Ink", "color": "#0f1b33" },
-   { "slug": "green", "name": "Signal green", "color": "#19d38a" },
+   { "slug": "green", "name": "Emerald", "color": "#10b981" },
    { "slug": "mist", "name": "Mist", "color": "#f3f6fb" },
    { "slug": "white", "name": "White", "color": "#ffffff" },
    { "slug": "muted", "name": "Muted", "color": "#5b6782" }

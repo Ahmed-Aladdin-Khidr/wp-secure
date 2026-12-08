@@ -5,7 +5,10 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'wp-secure', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	wp_enqueue_style( 'wp-secure', get_stylesheet_uri(), array(), filemtime( get_stylesheet_directory() . '/style.css' ) );
+	wp_register_script( 'wp-secure-reveal', '', array(), '1', true );
+	wp_enqueue_script( 'wp-secure-reveal' );
+	wp_add_inline_script( 'wp-secure-reveal', "(function(){if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');o.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.wps-card,.wps-sec-title').forEach(function(el){el.classList.add('wps-reveal');o.observe(el);});})();" );
 } );
 
 add_action( 'init', function () {
@@ -50,7 +53,7 @@ add_shortcode( 'wps_plans', function () {
 		$per  = 'month' === wps_field( 'period', $p->ID ) ? '/month' : ' one-time';
 		$h   .= '<div class="wps-card wps-plan' . ( $feat ? ' is-featured' : '' ) . '">' . ( $feat ? '<span class="wps-badge-top">Most popular</span>' : '' );
 		$h   .= '<h3>' . esc_html( get_the_title( $p ) ) . '</h3><p>' . esc_html( wps_field( 'tagline', $p->ID ) ) . '</p>';
-		$h   .= '<div class="wps-price">$' . esc_html( number_format_i18n( (float) wps_field( 'price', $p->ID ) ) ) . '<small>' . esc_html( $per ) . '</small></div><ul>';
+		$h   .= '<div class="wps-price"><small>from </small>$' . esc_html( number_format_i18n( (float) wps_field( 'price', $p->ID ) ) ) . '<small>' . esc_html( $per ) . '</small></div><ul>';
 		foreach ( array_filter( array_map( 'trim', explode( "\n", (string) wps_field( 'features', $p->ID ) ) ) ) as $f ) {
 			$h .= '<li>' . esc_html( $f ) . '</li>';
 		}

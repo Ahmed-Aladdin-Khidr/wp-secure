@@ -24,33 +24,37 @@ function wps_cards( $items ) {
 	return wps_html( $h . '</div>' );
 }
 
-$testimonials = wps_p( 'Sample testimonials (illustrative, not real clients)', 'wps-sample' ) . wps_cards( array(
-	array( '"Found 4 issues in 10 minutes"', '<span class="wps-quote">"The scan flagged our open user list and an old config backup. Fixed the same day."</span><br><small>Sample: owner, local bakery</small>' ),
-	array( '"Finally sleep at night"', '<span class="wps-quote">"Monthly care means updates, backups and a report I can actually read."</span><br><small>Sample: director, small agency</small>' ),
-	array( '"Clear, no jargon"', '<span class="wps-quote">"Every fix came with a why and a how. Our developer finished the list in an afternoon."</span><br><small>Sample: founder, online shop</small>' ),
-) );
-
+function wps_icards( $items ) {
+	$h = '<div class="wps-plans">';
+	foreach ( $items as $i ) { $h .= '<div class="wps-card"><span class="wps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' . $i[2] . '</svg></span><h3>' . $i[0] . '</h3><p>' . $i[1] . '</p></div>'; }
+	return wps_html( $h . '</div>' );
+}
+$I = array( 'search' => '<path d="M11 4a7 7 0 1 0 4.4 12.4l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>', 'lock' => '<path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/>', 'pulse' => '<path d="M3 12h4l2-5 4 10 2-5h6v2h-4.7L13 19 9 9l-.7 3H3z"/>' );
+$check = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+$sample = '<aside class="wps-sample-card" aria-label="Sample scan result"><header><div><div class="wps-sample">Sample result</div><strong>example-shop.com</strong></div><div class="wps-score" aria-label="Score 61 of 100">61</div></header><ul>'
+	. '<li><span>REST API lists 3 usernames</span><span class="wps-pill hi">Fail · medium</span></li>'
+	. '<li><span>xmlrpc.php answers requests</span><span class="wps-pill hi">Fail · medium</span></li>'
+	. '<li><span>4 security headers missing</span><span class="wps-pill hi">Fail · medium</span></li>'
+	. '<li><span>WordPress version in meta tag</span><span class="wps-pill med">Warn · low</span></li>'
+	. '<li><span>HTTPS + redirect</span><span class="wps-pill ok">Pass</span></li></ul></aside>';
 $home = wps_section(
-	wps_p( 'WordPress security for small businesses', 'wps-kicker' )
-	. '<!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"clamp(2.4rem,6vw,4.2rem)"},"color":{"text":"#ffffff"}}} --><h1 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:clamp(2.4rem,6vw,4.2rem)">Your WordPress site is a target.<br>Let\'s make it a hard one.</h1><!-- /wp:heading -->' . "\n"
-	. '<!-- wp:paragraph {"style":{"typography":{"fontSize":"1.25rem"},"color":{"text":"#c9d4ec"}}} --><p class="has-text-color" style="color:#c9d4ec;font-size:1.25rem">Audits, hardening and monthly care. Start with a free scan of what attackers can already see.</p><!-- /wp:paragraph -->' . "\n"
-	. wps_btn( 'Run a free scan', '/scanner/' )
-	. wps_html( '<div class="wps-trust"><span>Public-signal scan in 20 seconds</span><span>Clear fix list, no jargon</span><span>No access needed to start</span><span>Open-source scanner</span></div>' ),
+	wps_html( '<div class="wps-hero-grid"><div><span class="wps-kicker">Free WordPress security scan</span><h1>Your WordPress site is a target. Let\'s make it a hard one.</h1><p class="wps-lead">See what attackers can already see, with a fix for every finding. Then let us harden it, or do it yourself.</p>' )
+	. "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n"
+	. wps_html( '<div class="wps-trust"><span>' . $check . 'Public signals only</span><span>' . $check . 'A fix for every finding</span><span>' . $check . 'Open-source scanner</span></div></div>' . $sample . '</div>' ),
 	'', 'wps-hero'
 )
-. wps_section( wps_h( 'What we check, fix and watch' ) . wps_cards( array(
-	array( 'Security audit', 'Headers, TLS, exposed files, user enumeration, plugin risk and admin accounts, with a prioritised report.' ),
-	array( 'Hardening', 'We apply the fixes: headers, XML-RPC, login limits, 2FA, file permissions and least-privilege roles.' ),
-	array( 'Monthly care', 'Updates, off-site backups, uptime and malware monitoring, plus a plain-English monthly report.' ),
+. wps_section( wps_html( '<div class="wps-sec-title"><h2>What we check, fix and watch</h2><p>Three services, one goal: fewer ways in.</p></div>' ) . wps_icards( array(
+	array( 'Security audit', 'Headers, TLS, exposed files, user enumeration, plugin risk and admin accounts, with a report ranked by severity.', $I['search'] ),
+	array( 'Hardening', 'We apply the fixes: headers, XML-RPC, login limits, 2FA, file permissions and least-privilege roles.', $I['lock'] ),
+	array( 'Monthly care', 'Updates, off-site backups, uptime checks and a short monthly report in plain English.', $I['pulse'] ),
 ) ) )
-. wps_section( wps_h( 'How it works' ) . wps_cards( array(
-	array( '1. Scan', 'Run the free scanner on your site. It reads only public signals.' ),
-	array( '2. Plan', 'Pick an audit, a one-off hardening or monthly care.' ),
-	array( '3. Fixed', 'We fix, verify with a re-scan and send you the before/after.' ),
+. wps_section( wps_html( '<div class="wps-sec-title"><h2>How it works</h2></div>' ) . wps_icards( array(
+	array( '1. Scan', 'Run the free scanner on a site you own. It reads only public signals.', $I['search'] ),
+	array( '2. Plan', 'Pick an audit, a one-off hardening or monthly care.', $I['lock'] ),
+	array( '3. Fixed', 'We fix, then re-scan so you can see the before and after.', $I['pulse'] ),
 ) ), 'mist' )
-. wps_section( wps_h( 'Plans' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" )
-. wps_section( wps_h( 'What owners say' ) . $testimonials, 'mist' )
-. wps_section( wps_h( 'See your score now' ) . wps_p( 'Free, no sign-up. Only checks sites you own or may test.' ) . wps_btn( 'Scan my site', '/scanner/' ) );
+. wps_section( wps_html( '<div class="wps-sec-title"><h2>Plans</h2><p>Starting prices. Final quote depends on site size.</p></div>' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" )
+. wps_section( wps_html( '<div class="wps-sec-title"><h2>See your score now</h2><p>Free, no sign-up. Only scan sites you own or may test.</p></div>' ) . '<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/scanner/">Scan my site</a></div><!-- /wp:button --></div><!-- /wp:buttons -->', 'mist' );
 $home_id = wps_page( 'home', 'Home', $home );
 
 wps_page( 'services', 'Services',
@@ -60,23 +64,20 @@ wps_page( 'services', 'Services',
 	. wps_h( 'Monthly care' ) . wps_p( 'Core, plugin and theme updates tested on staging, daily off-site backups, uptime and malware monitoring, and a short monthly report.' )
 	. wps_btn( 'Compare plans', '/pricing/' )
 );
-wps_page( 'pricing', 'Pricing', wps_p( 'Simple, fixed prices. Demo plans for this showcase site.' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" . wps_h( 'Sample feedback' ) . $testimonials );
+wps_page( 'pricing', 'Pricing', wps_p( 'Starting prices. The final quote depends on site size and plugins; you get it before any work starts.' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" );
 wps_page( 'scanner', 'Free WordPress security scanner', wps_p( 'Enter a site you own or are authorised to test. We check only public signals: HTTPS, security headers, exposed versions and files, XML-RPC, user enumeration, directory listing and the login page.' ) . "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n" );
 wps_page( 'about', 'About',
 	wps_p( 'WP Secure is a small WordPress security practice: audits, hardening and monthly care for business sites that cannot afford a breach or a week offline.' )
 	. wps_p( 'We believe security advice should be specific and checkable. That is why the scanner is free and its code is public: you can see exactly what it looks at.' )
 	. wps_p( 'This site is a showcase project built with a custom block theme, a custom scanner plugin and ACF-powered plans.' )
 );
-wps_page( 'contact', 'Contact',
-	wps_p( 'Tell us about your site and which plan you are interested in. We reply within one business day.' )
-	. wps_p( 'Email: <a href="mailto:hello@aladdinpop.com">hello@aladdinpop.com</a>' )
-	. wps_p( 'Prefer to start right away? <a href="/scanner/">Run the free scan</a> and include your email for a copy of the report.' )
-);
+wps_page( 'contact', 'Contact', wps_p( 'Tell us about your site. We reply within one business day.' ) . "<!-- wp:shortcode -->[wps_contact]<!-- /wp:shortcode -->\n" );
 wps_page( 'privacy', 'Privacy',
 	wps_h( 'What the scanner stores' ) . wps_p( 'When you run a scan we store: the site address you entered, the date, the findings and score, a one-way hash of your IP address (used only for rate limiting and abuse prevention, not reversible to your IP), and your email address only if you choose to give it.' )
 	. wps_h( 'Why' ) . wps_p( 'To show you the result, stop abuse, improve the scanner, and, if you gave an email, to send the report and contact you about fixing the issues. We never sell or share this data.' )
 	. wps_h( 'What we scan' ) . wps_p( 'Only public pages and files any visitor can request. We do not log in, guess passwords, or test for exploits. You must own or be authorised to test the site you enter.' )
 	. wps_h( 'Delete on request' ) . wps_p( 'Email <a href="mailto:hello@aladdinpop.com">hello@aladdinpop.com</a> with the site address or email you used and we will delete the matching scan records within 7 days.' )
+	. wps_h( 'Contact form' ) . wps_p( 'Messages you send (name, email, message) are stored so we can reply, and deleted on request.' )
 	. wps_h( 'Accounts' ) . wps_p( 'If you create an account we store your email, a hashed password and the signup date. Marketing emails are off unless you tick the separate opt-in box and then confirm it from the email we send (double opt-in). You can unsubscribe or ask us to delete your account at any time using the address above.' )
 	. wps_h( 'Analytics' ) . wps_p( 'We use cookie-free, privacy-friendly analytics (no personal profiles, no ad tracking).' )
 );

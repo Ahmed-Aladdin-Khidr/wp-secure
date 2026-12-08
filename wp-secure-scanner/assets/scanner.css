@@ -15,3 +15,13 @@
 .wps-sev-critical,.wps-sev-high{background:#c22;color:#fff}.wps-sev-medium{background:#d90;color:#000}.wps-sev-low{background:#e8e3c0}
 .wps-email{width:100%;padding:.6rem;border:1px solid #889;border-radius:6px;margin:.25rem 0 .75rem}.wps-sm{display:block;font-size:.85rem;margin-top:.75rem}.wps-consent{display:block;font-size:.9rem;margin:.5rem 0}
 .wps-hist{width:100%;border-collapse:collapse}.wps-hist td,.wps-hist th{border-bottom:1px solid #e3e8f2;padding:.4rem;text-align:left}
+.wps-contact{max-width:760px;padding:2rem}
+.wps-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.wps-2col{grid-template-columns:1fr}}
+.wps-field{margin-bottom:.9rem}.wps-field>label{display:block;font-weight:600;color:#0f172a;margin-bottom:.35rem}
+.wps-contact input:not([type=checkbox]),.wps-contact select,.wps-contact textarea{width:100%;padding:.75rem .85rem;border:1px solid #94a3b8;border-radius:10px;font:inherit;background:#fff;box-sizing:border-box}
+.wps-contact [aria-invalid=true]{border-color:#b91c1c;box-shadow:0 0 0 3px #b91c1c22}
+.wps-ferr{color:#b91c1c;font-size:.875rem;margin:.3rem 0 0;min-height:0}
+.wps-opt{font-weight:400;color:#5b6782}
+.wps-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wps-success{padding:1rem;border-radius:12px;background:#ecfdf5;border:1px solid #10b981;color:#064e3b}
+.wps-row input,.wps-email{border-radius:10px!important}

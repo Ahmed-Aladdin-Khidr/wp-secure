@@ -544,4 +544,5 @@ final class WPS_Scanner {
 
 require __DIR__ . '/mail.php';
 require __DIR__ . '/signup.php';
+require __DIR__ . '/leads.php';
 WPS_Scanner::boot();
