@@ -1,20 +1,30 @@
 (function () {
+  var top = document.querySelector('.wps-top');
+  if (top) {
+    window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 600); }, { passive: true });
+    top.addEventListener('click', function () {
+      var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!r) { top.classList.add('fly'); setTimeout(function () { top.classList.remove('fly', 'show'); }, 850); }
+      window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+    });
+  }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // scroll reveal
   if ('IntersectionObserver' in window && !reduce) {
     var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); o.unobserve(e.target); } }); }, { threshold: 0.12 });
-    document.querySelectorAll('.wps-card,.wps-sec-title,.wps-step').forEach(function (el, i) { el.classList.add('wps-reveal'); el.style.transitionDelay = (i % 3) * 80 + 'ms'; o.observe(el); });
+    document.querySelectorAll('.wps-card,.wps-sec-title,.wps-step').forEach(function (el, i) { el.classList.add('wps-reveal'); el.style.transitionDelay = (i % 3) * 120 + 'ms'; o.observe(el); });
   }
   if (reduce) return;
   var fine = window.matchMedia('(pointer: fine)').matches;
-  // hover tilt
-  if (fine) document.querySelectorAll('.wps-tilt').forEach(function (c) {
-    c.addEventListener('mousemove', function (e) {
-      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      c.style.transform = 'perspective(800px) rotateX(' + (-y * 6) + 'deg) rotateY(' + (x * 8) + 'deg) translateY(-3px)';
-      c.style.setProperty('--mx', (x + 0.5) * 100 + '%'); c.style.setProperty('--my', (y + 0.5) * 100 + '%');
-    });
-    c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+  // 3D carpet tilt (rAF, pointer events, fine pointers only)
+  if (fine) document.querySelectorAll('.wps-plans>.wps-card').forEach(function (c) {
+    var raf = 0, ev = null;
+    function apply() { raf = 0; var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+      c.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 16).toFixed(2) + 'deg');
+      c.style.setProperty('--mx', (x + 0.5) * 100 + '%'); c.style.setProperty('--my', (y + 0.5) * 100 + '%'); }
+    c.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; ev = e; if (!raf) raf = requestAnimationFrame(apply); });
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') c.classList.add('is-lift'); });
+    c.addEventListener('pointerleave', function () { c.classList.remove('is-lift'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
   });
   // hero parallax
   var hero = document.querySelector('.wps-hero'), art = document.querySelector('.wps-art');

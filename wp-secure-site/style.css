@@ -201,3 +201,102 @@ header.wp-block-template-part{position:sticky;top:0;z-index:50}
 }
 .wps-trail{position:fixed;left:0;top:0;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:9999;background:#f6d58a;box-shadow:0 0 6px #f6d58a,0 0 10px #2dd4bf88;opacity:0}
 .wps-arch-top:not(.has-background){background-color:var(--parchment)}
+
+/* ===== Khaima (tent) system ===== */
+:root{--khaima:50% 50% 14px 14px / 30px 30px 14px 14px;
+--tent-up:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V52C300 52 480 40 560 14 580 7 590 0 600 0s20 7 40 14c80 26 260 38 560 38v8z'/%3E%3C/svg%3E");
+--tent-dip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0c300 0 480 14 560 40 20 7 30 12 40 12s20-5 40-12C720 14 900 0 1200 0v60H0z'/%3E%3C/svg%3E");
+--mashrabiya:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e7b54a' stroke-opacity='.35' stroke-width='1.2'%3E%3Cpath d='M24 2 46 24 24 46 2 24z'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Cpath d='M24 2v15M24 31v15M2 24h15M31 24h15'/%3E%3C/g%3E%3C/svg%3E")}
+/* peak mark: gold diamond on the tent apex */
+.wps-card::before,.wps-faq details::before,.wps-scroll .wps-peak,.wps-contact::before,.wps-signup::before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;translate:-50% 0;rotate:45deg;background:var(--gold);border-radius:1px;box-shadow:0 0 0 3px #e7b54a33}
+.wps-faq details{position:relative;border-radius:var(--khaima);padding:1.6rem 1.4rem 1.1rem}
+.wps-scroll{border-radius:var(--khaima)!important;padding-top:2.2rem!important}
+.wps-scroll::before,.wps-scroll::after{display:none}
+.wps-scroll{box-shadow:0 30px 60px -30px #000c,inset 0 0 0 1px #e7b54a66,inset 0 0 40px #e7d6a855}
+.wps-progress{border-radius:var(--khaima)!important;padding-top:2rem!important}
+.wps-contact,.wps-signup{position:relative;border-radius:var(--khaima)!important;padding-top:2.4rem!important}
+/* section dividers: tent up on parchment, tent dip on sand */
+.wps-arch-top::before{top:-59px;height:60px;-webkit-mask:var(--tent-up) center/100% 100% no-repeat;mask:var(--tent-up) center/100% 100% no-repeat}
+.wps-arch-top.has-mist-background-color::before{-webkit-mask-image:var(--tent-dip);mask-image:var(--tent-dip);top:-59px}
+@media (max-width:640px){.wps-arch-top::before{top:-29px;height:30px}.wps-arch-top.has-mist-background-color::before{top:-29px}}
+.wps-hero{padding-bottom:7rem!important}
+.wps-hero .wps-tent-bottom{position:absolute;left:0;right:0;bottom:-1px;height:90px;background:var(--parchment);-webkit-mask:var(--tent-up) center/100% 100% no-repeat;mask:var(--tent-up) center/100% 100% no-repeat;z-index:1}
+@media (max-width:640px){.wps-hero .wps-tent-bottom{height:40px}.wps-hero{padding-bottom:4rem!important}}
+/* lattice backgrounds */
+.has-mist-background-color{background-image:var(--mashrabiya),var(--girih)!important;background-size:48px,80px!important}
+.wps-footer .wps-band{height:46px;background:#06061c var(--mashrabiya);background-size:46px;border-bottom:1px solid #e7b54a55;margin:-4rem 0 3rem}
+/* tent-peak primary buttons */
+.wp-block-button__link,.wps-row button,.wps-btn,.wps-go{clip-path:polygon(0 22%,50% 0,100% 22%,100% 100%,0 100%);border-radius:0 0 12px 12px!important;padding-top:1.05em!important}
+.wps-fsign button{border-radius:10px}
+/* heading separator everywhere */
+.wp-block-post-title::after,.entry-content h2::after,.wps-404 h1::after{content:"";display:block;width:150px;height:12px;margin:.6rem 0 0;background:linear-gradient(var(--gold),var(--gold)) left 50%/62px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right 50%/62px 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0l6 6-6 6-6-6z' fill='none' stroke='%23e7b54a' stroke-width='1.6'/%3E%3C/svg%3E") center/11px no-repeat}
+.wps-404 h1::after{margin:.6rem auto 0}
+/* nav active pill: little khaima */
+.wps-nav .current-menu-item>a,.wps-nav a[aria-current=page]{background:#e7b54a24;color:var(--gold-2)!important;padding:.35rem .8rem!important;border-radius:var(--khaima);box-shadow:inset 0 0 0 1px #e7b54a66}
+.wps-ico svg,.wps-icon{width:26px;height:26px}
+
+/* ===== Magic carpet ===== */
+.wps-carpet{display:block;width:100%;height:auto;color:inherit}
+.wps-carpet-hero{position:absolute;left:50%;bottom:6%;width:min(360px,80vw);translate:-50% 0;filter:drop-shadow(0 18px 18px #0008);animation:wps-fly 7s ease-in-out infinite;z-index:0}
+.wps-lamp3d{position:relative;z-index:1;margin-bottom:60px}
+@keyframes wps-fly{0%,100%{transform:translateY(0) skewX(0) scaleY(1)}25%{transform:translateY(-6px) skewX(-3deg) scaleY(1.04)}50%{transform:translateY(-12px) skewX(0) scaleY(.96)}75%{transform:translateY(-6px) skewX(3deg) scaleY(1.04)}}
+.wps-wind{position:absolute;left:8%;bottom:14%;width:40%;height:40px;background:repeating-linear-gradient(90deg,transparent 0 14px,#2dd4bf55 14px 40px,transparent 40px 60px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);filter:blur(1px);opacity:.6;animation:wps-wind 1.6s linear infinite;border-radius:50%}
+@keyframes wps-wind{to{background-position:-60px 0}}
+/* carpet border strip */
+.wps-carpet-band{height:14px;background:linear-gradient(90deg,#1b1b4d 0 6px,transparent 6px) 0 0/22px 100%,repeating-linear-gradient(90deg,#e7b54a 0 11px,#2dd4bf 11px 14px,#e7b54a 14px 22px);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 0h22v14H0z' opacity='.35'/%3E%3Cpath d='M11 1l6 6-6 6-6-6z'/%3E%3C/svg%3E") 0 0/22px 14px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 0h22v14H0z' opacity='.35'/%3E%3Cpath d='M11 1l6 6-6 6-6-6z'/%3E%3C/svg%3E") 0 0/22px 14px;border-block:2px solid #e7b54a}
+header .wps-carpet-band{position:absolute;left:0;right:0;bottom:-14px;height:8px;opacity:.9}
+/* card ripple lift */
+.wps-card::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:10px;background:var(--gold);opacity:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 10V5c5-5 15 5 20 0s15-5 20 0v5z'/%3E%3C/svg%3E") 0 0/40px 10px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 10V5c5-5 15 5 20 0s15-5 20 0v5z'/%3E%3C/svg%3E") 0 0/40px 10px repeat-x;transition:opacity .25s}
+.wps-card:hover::after{opacity:.9;animation:wps-ripple 1s linear infinite}
+@keyframes wps-ripple{to{-webkit-mask-position:40px 0;mask-position:40px 0}}
+.wps-tilt::after{z-index:0}
+.wps-plan.is-featured{overflow:visible}
+.wps-plan.is-featured .wps-tassels{position:absolute;left:12px;right:12px;bottom:-12px;height:12px;background:repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 12px);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+/* scan progress carpet */
+.wps-track{position:relative;height:34px;margin-top:.6rem}
+.wps-track .wps-bar{position:absolute;left:0;right:0;bottom:4px;margin:0}
+.wps-track svg{position:absolute;bottom:6px;width:64px;height:20px;left:var(--p,0%);translate:-10% 0;transition:left .6s ease;animation:wps-fly 1.4s ease-in-out infinite}
+.wps-track.landed svg{animation:none}
+/* back to top carpet */
+.wps-top{position:fixed;right:18px;bottom:18px;z-index:60;width:64px;height:40px;border:0;background:#0b0b2bcc;border-radius:12px;padding:6px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 20px -8px #000}
+.wps-top.show{opacity:1;pointer-events:auto}
+.wps-top:hover{transform:translateY(-3px)}
+.wps-top.fly{animation:wps-up .8s ease-in forwards}
+@keyframes wps-up{to{transform:translate(30px,-110vh) rotate(-12deg)}}
+/* 404 drifting carpet */
+.wps-drift{width:180px;margin:1rem auto 0;animation:wps-drift 9s ease-in-out infinite}
+@keyframes wps-drift{0%{transform:translate(-40px,0)}50%{transform:translate(40px,-14px) rotate(-3deg)}100%{transform:translate(-40px,0)}}
+@media (prefers-reduced-motion:reduce){.wps-wind{display:none}}
+
+/* ===== 3D flying-carpet cards ===== */
+@property --fy{syntax:'<length>';inherits:false;initial-value:0px}
+@property --fz{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --fx{syntax:'<angle>';inherits:false;initial-value:0deg}
+.wps-plans{perspective:1200px;perspective-origin:50% 30%}
+.wps-plans>.wps-card,.wps-plans>.wps-step,.wp-block-post-template>li .wps-card{--rx:0deg;--ry:0deg;--lift:0px;transform-style:preserve-3d;transform:translateY(calc(var(--fy) - var(--lift))) rotateX(calc(var(--fx) + var(--rx))) rotateY(var(--ry)) rotateZ(var(--fz));transition:box-shadow .35s,--lift .35s;will-change:transform}
+@media (prefers-reduced-motion:no-preference){
+ .wps-plans>.wps-card{animation:wps-carpet-float 7s ease-in-out infinite}
+ .wps-plans>.wps-card:nth-child(2){animation-delay:-2.3s;animation-duration:8s}
+ .wps-plans>.wps-card:nth-child(3){animation-delay:-4.6s;animation-duration:6.5s}
+ .wps-plans>.wps-card:nth-child(4){animation-delay:-1.2s}
+}
+@keyframes wps-carpet-float{0%,100%{--fy:0px;--fx:0deg;--fz:0deg}25%{--fy:-5px;--fx:1.5deg;--fz:-.4deg}50%{--fy:-9px;--fx:0deg;--fz:0deg}75%{--fy:-5px;--fx:-1.5deg;--fz:.4deg}}
+.wps-plan:hover{animation:wps-carpet-float 7s ease-in-out infinite}
+.wps-card h3,.wps-price,.wps-step .n{transform:translateZ(40px)}
+.wps-ico{transform:translateZ(60px)}
+.wps-card p,.wps-plan ul{transform:translateZ(20px)}
+/* ground shadow: grows soft as the card lifts */
+.wps-plans>.wps-card{box-shadow:0 1px 2px #1c1a3a12,0 calc(18px + var(--lift)) calc(40px + var(--lift)) calc(-22px - var(--lift) / 3) #1c1a3a55}
+.wps-plans>.wps-card.is-lift{--lift:14px}
+.wps-plan.is-featured{--lift:10px;box-shadow:0 30px 60px -26px #2a2370cc,0 0 0 1px #e7b54a,0 0 40px -6px #e7b54a66}
+.wps-plan.is-featured .wps-tassels{transform-origin:top;animation:wps-sway 2.8s ease-in-out infinite}
+@keyframes wps-sway{0%,100%{transform:skewX(0)}50%{transform:skewX(10deg)}}
+/* fly-in entrance */
+@media (prefers-reduced-motion:no-preference){
+ .wps-reveal.wps-card,.wps-reveal.wps-step{opacity:0;translate:0 60px;rotate:x 25deg;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.9,.25,1.15),rotate .9s cubic-bezier(.2,.9,.25,1.15)}
+ .wps-reveal.wps-card.is-in,.wps-reveal.wps-step.is-in{opacity:1;translate:0 0;rotate:x 0deg}
+}
+@media (prefers-reduced-motion:reduce){.wps-plans>.wps-card{transform:none!important;box-shadow:var(--sh)}}
+.wps-plans>.wps-card{overflow:visible}
+.wps-plans>.wps-card::after{left:8px;right:8px}
+.wps-sec-title h2::after,.wps-cta-band h2::after{display:none!important}

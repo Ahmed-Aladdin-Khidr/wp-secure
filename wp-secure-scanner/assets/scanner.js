@@ -11,11 +11,12 @@
     var sm = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sm.setAttribute('viewBox', '0 0 120 90'); sm.setAttribute('class', 'wps-smoke'); sm.setAttribute('aria-hidden', 'true');
     sm.innerHTML = '<path d="M60 80c-10-6-12-16-4-24s16-8 14-18-12-10-10-24"/><path d="M58 80c8-8 6-16-2-22s-10-14-2-22 10-10 6-14"/><path d="M62 80c-4-10 6-14 10-22s-2-14-8-18"/><path d="M38 84h44" stroke="#e7b54a"/>';
     box.appendChild(sm); box.appendChild(el('strong', null, 'The genie is checking ' + form.url.value.trim() + '...'));
-    var bar = el('div', 'wps-bar'), fill = el('span'); bar.appendChild(fill); box.appendChild(bar);
+    var track = el('div', 'wps-track'), bar = el('div', 'wps-bar'), fill = el('span'); bar.appendChild(fill); track.appendChild(bar);
+    var cp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); cp.setAttribute('viewBox', '0 0 200 60'); cp.setAttribute('aria-hidden', 'true'); cp.innerHTML = '<use href="/wp-content/themes/wp-secure-site/assets/icons.svg#carpet"/>'; track.appendChild(cp); box.appendChild(track);
     var ul = el('ul', 'wps-ticks'); CHECKS.forEach(function (c) { ul.appendChild(el('li', null, c)); }); box.appendChild(ul);
     out.appendChild(box); var i = 0, lis = ul.children;
-    var t = setInterval(function () { if (i < lis.length - 1) { lis[i].className = 'on'; i++; fill.style.width = Math.round(i / lis.length * 90) + '%'; } }, 900);
-    return function () { clearInterval(t); box.remove(); };
+    var t = setInterval(function () { if (i < lis.length - 1) { lis[i].className = 'on'; i++; var pc = Math.round(i / lis.length * 90); fill.style.width = pc + '%'; track.style.setProperty('--p', pc + '%'); } }, 900);
+    return function () { clearInterval(t); track.style.setProperty('--p', '92%'); fill.style.width = '100%'; track.classList.add('landed'); setTimeout(function () { box.remove(); }, 450); };
   }
   function gauge(score) {
     var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), C = 2 * Math.PI * 46;

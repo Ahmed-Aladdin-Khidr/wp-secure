@@ -50,7 +50,7 @@ add_shortcode( 'wps_plans', function () {
 	foreach ( $plans as $p ) {
 		$feat = (bool) wps_field( 'featured', $p->ID );
 		$per  = 'month' === wps_field( 'period', $p->ID ) ? '/month' : ' one-time';
-		$h   .= '<div class="wps-card wps-plan' . ( $feat ? ' is-featured' : '' ) . '">' . ( $feat ? '<span class="wps-badge-top">Most popular</span>' : '' );
+		$h   .= '<div class="wps-card wps-plan' . ( $feat ? ' is-featured' : '' ) . '">' . ( $feat ? '<span class="wps-badge-top">Most popular</span><span class="wps-tassels" aria-hidden="true"></span>' : '' );
 		$h   .= '<h3>' . esc_html( get_the_title( $p ) ) . '</h3><p>' . esc_html( wps_field( 'tagline', $p->ID ) ) . '</p>';
 		$h   .= '<div class="wps-price"><small>from </small>$' . esc_html( number_format_i18n( (float) wps_field( 'price', $p->ID ) ) ) . '<small>' . esc_html( $per ) . '</small></div><ul>';
 		foreach ( array_filter( array_map( 'trim', explode( "\n", (string) wps_field( 'features', $p->ID ) ) ) ) as $f ) {
