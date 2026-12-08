@@ -84,9 +84,10 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 add_shortcode( 'wps_faq', function () {
-	$h = '<div class="wps-faq">';
+	$h = '<div class="wps-genie-search"><label for="wps-wish">Make a wish (search the questions)</label><input id="wps-wish" type="search" placeholder="e.g. price, login, backups" autocomplete="off"><span class="wps-genie-count" aria-live="polite"></span></div><div class="wps-faq">';
+	$lamp = '<svg class="wps-faq-lamp" aria-hidden="true"><use href="' . esc_url( get_theme_file_uri( 'assets/icons.svg' ) ) . '#lamp"/></svg>';
 	foreach ( wps_faq() as $q ) {
-		$h .= '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . esc_html( $q[1] ) . '</p></details>';
+		$h .= '<details><summary>' . $lamp . '<span>' . esc_html( $q[0] ) . '</span></summary><div class="wps-ans"><i class="wps-puff" aria-hidden="true"></i><p>' . esc_html( $q[1] ) . '</p></div></details>';
 	}
 	return $h . '</div>';
 } );

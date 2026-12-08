@@ -45,7 +45,7 @@ add_action( 'wp_head', function () {
 	}
 	$uid = wps_ga_uid();
 	echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-		. "gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});"
+		. "gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});try{var c=(location.search.match(/[?&]utm_content=(c\\d{1,5})(?:&|\$)/i)||[])[1];if(c)localStorage.setItem('ap_cid',c.toLowerCase());c=localStorage.getItem('ap_cid');if(c)gtag('set','user_properties',{contact_id:c});}catch(e){}"
 		. "window.wpsUid='" . esc_js( $uid ) . "';"
 		. ( $gtm
 			? ( $uid ? "dataLayer.push({user_id:'" . esc_js( $uid ) . "'});" : '' ) . "window.wpsTrack=function(e,p){p=p||{};p.event=e;if(window.wpsUid)p.user_id=window.wpsUid;dataLayer.push(p);};"

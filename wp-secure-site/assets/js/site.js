@@ -9,11 +9,6 @@
     });
   }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // scroll reveal
-  if ('IntersectionObserver' in window && !reduce) {
-    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); o.unobserve(e.target); } }); }, { threshold: 0.12 });
-    document.querySelectorAll('.wps-card,.wps-sec-title,.wps-step').forEach(function (el, i) { el.classList.add('wps-reveal'); el.style.transitionDelay = (i % 3) * 120 + 'ms'; o.observe(el); });
-  }
   if (reduce) return;
   var fine = window.matchMedia('(pointer: fine)').matches;
   // 3D carpet tilt (rAF, pointer events, fine pointers only)

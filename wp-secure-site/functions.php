@@ -7,6 +7,7 @@ require __DIR__ . '/inc-seo.php';
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'wp-secure', get_stylesheet_uri(), array(), filemtime( get_stylesheet_directory() . '/style.css' ) );
+	wp_enqueue_script( 'wp-secure-motion', get_theme_file_uri( 'assets/js/motion.js' ), array(), filemtime( get_theme_file_path( 'assets/js/motion.js' ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_enqueue_script( 'wp-secure-site', get_theme_file_uri( 'assets/js/site.js' ), array(), filemtime( get_theme_file_path( 'assets/js/site.js' ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 } );
 
