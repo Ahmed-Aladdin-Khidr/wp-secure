@@ -20,10 +20,10 @@
     if (keys.length) { keys.forEach(function (k) { setErr(k, err[k]); }); f.querySelector('[name=' + keys[0] + ']').focus(); return; }
     btn.disabled = true; btn.textContent = 'Sending...';
     fetch(WPSC.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      nonce: WPSC.nonce, name: f.name.value, email: f.email.value, message: f.message.value, company: f.company.value }) })
+      nonce: WPSC.nonce, name: f.name.value, email: f.email.value, message: f.message.value, company: f.company.value, ga_cid: window.wpsCid ? wpsCid() : '' }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j.ok) { f.innerHTML = '<div class="wps-success" role="status" tabindex="-1"><h3>Message sent</h3><p>' + (j.message || 'Thanks!') + '</p></div>'; f.querySelector('.wps-success').focus(); return; }
+        if (j.ok) { window.wpsTrack && wpsTrack('generate_lead', { form: 'contact' }); f.innerHTML = '<div class="wps-success" role="status" tabindex="-1"><h3>Message sent</h3><p>' + (j.message || 'Thanks!') + '</p></div>'; f.querySelector('.wps-success').focus(); return; }
         if (j.data && j.data.fields) Object.keys(j.data.fields).forEach(function (k) { setErr(k, j.data.fields[k]); });
         out.className = 'wps-cout wps-err'; out.textContent = j.message || 'Something went wrong.';
       })

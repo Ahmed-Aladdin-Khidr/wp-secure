@@ -70,6 +70,7 @@ function wps_contact_rest( WP_REST_Request $r ) {
 	}
 	$a = wps_send_mail( get_option( 'admin_email' ), 'New lead: ' . $v['name'], "From: {$v['name']} <{$v['mail']}>\n\n{$v['msg']}\n\n" . admin_url( 'post.php?action=edit&post=' . $id ) );
 	$u = wps_send_mail( $v['mail'], 'We got your message', "Hi {$v['name']},\n\nThanks for contacting WP Secure. We reply within one business day.\n\nWP Secure" );
+	wps_store_cid( $id, $r );
 	update_post_meta( $id, '_wps_mail', "admin:$a user:$u" );
 	return array( 'ok' => true, 'message' => 'Thanks! Your message is saved and we will reply within one business day.' );
 }

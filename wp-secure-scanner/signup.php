@@ -61,6 +61,9 @@ function wps_signup_rest( WP_REST_Request $r ) {
 	$optin = true === $r['optin'];
 	update_user_meta( $uid, 'wps_optin', $optin ? 'pending' : 'no' );
 	update_user_meta( $uid, 'wps_signup_at', current_time( 'mysql' ) );
+	if ( wps_ga_cid( $r ) ) {
+		update_user_meta( $uid, 'wps_ga_cid', wps_ga_cid( $r ) );
+	}
 	$msg = 'Account created. You can log in now.';
 	if ( $optin ) {
 		$tok = wp_generate_password( 32, false );
@@ -73,7 +76,7 @@ function wps_signup_rest( WP_REST_Request $r ) {
 	}
 	wp_set_current_user( $uid );
 	wp_set_auth_cookie( $uid, true );
-	return array( 'ok' => true, 'message' => $msg );
+	return array( 'ok' => true, 'message' => $msg, 'user_id' => wps_ga_uid( $uid ) );
 }
 
 function wps_confirm_rest( WP_REST_Request $r ) {

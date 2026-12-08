@@ -12,9 +12,9 @@
     if (!url) { form.url.focus(); return; }
     if (!form.consent.checked) { out.textContent = ''; out.appendChild(el('p', 'wps-err', 'Please tick the authorisation box first.')); form.consent.focus(); return; }
     btn.disabled = true; btn.textContent = 'Scanning...'; out.textContent = '';
-    fetch(WPS.endpoint, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': WPS.nonce }, body: JSON.stringify({ url: url, consent: true, email: form.email.value.trim() }) })
+    fetch(WPS.endpoint, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': WPS.nonce }, body: JSON.stringify({ url: url, consent: true, email: form.email.value.trim(), ga_cid: window.wpsCid ? wpsCid() : '' }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
+      .then(function (res) { if (res.ok) { window.wpsTrack && wpsTrack('scan_submit', { scan_score: res.j && res.j.score }); }
         if (!res.ok) {
           out.appendChild(el('p', 'wps-err', res.j.message || 'Scan failed.'));
           if (res.j.code === 'quota') { showLeft(0, window.WPS_USER); if (res.j.data && res.j.data.signup) { var s = el('a', 'wps-btn', 'Create a free account to keep scanning'); s.href = '/account/'; out.appendChild(s); } }

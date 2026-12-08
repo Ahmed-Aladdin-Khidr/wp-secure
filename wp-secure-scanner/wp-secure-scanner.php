@@ -74,6 +74,7 @@ final class WPS_Scanner {
 			update_post_meta( $id, '_wps_email', $email );
 		}
 		update_post_meta( $id, '_wps_consent', current_time( 'mysql' ) );
+		wps_store_cid( $id );
 	}
 
 	public static function cols( $c ) {
@@ -545,4 +546,5 @@ final class WPS_Scanner {
 require __DIR__ . '/mail.php';
 require __DIR__ . '/signup.php';
 require __DIR__ . '/leads.php';
+require __DIR__ . '/tracking.php';
 WPS_Scanner::boot();
