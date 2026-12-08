@@ -26,7 +26,7 @@ function wps_send_mail( $to, $subject, $text ) {
 		return 'capped';
 	}
 	$payload = array(
-		'sender'      => array( 'name' => 'WP Secure', 'email' => get_option( 'wps_mail_from', get_option( 'admin_email' ) ) ),
+		'sender'      => array( 'name' => 'Aladdin Secure', 'email' => get_option( 'wps_mail_from', get_option( 'admin_email' ) ) ),
 		'to'          => array( array( 'email' => $to ) ),
 		'subject'     => $subject,
 		'textContent' => $text,
@@ -50,7 +50,7 @@ function wps_send_mail( $to, $subject, $text ) {
 }
 
 add_action( 'admin_menu', function () {
-	add_options_page( 'WP Secure', 'WP Secure', 'manage_options', 'wps-settings', 'wps_settings_page' );
+	add_options_page( 'Aladdin Secure', 'Aladdin Secure', 'manage_options', 'wps-settings', 'wps_settings_page' );
 } );
 
 function wps_settings_page() {
@@ -71,13 +71,13 @@ function wps_settings_page() {
 		$msg = 'Saved.';
 	}
 	if ( isset( $_POST['wps_test'] ) && check_admin_referer( 'wps_settings' ) ) {
-		$msg = 'Test email: ' . wps_send_mail( wp_get_current_user()->user_email, 'WP Secure test email', 'Brevo is connected.' );
+		$msg = 'Test email: ' . wps_send_mail( wp_get_current_user()->user_email, 'Aladdin Secure test email', 'Brevo is connected.' );
 	}
 	$key    = wps_brevo_key();
 	$masked = $key ? str_repeat( '•', 8 ) . substr( $key, -4 ) : '';
 	$count  = get_option( 'wps_mail_count', array( 'day' => '', 'n' => 0 ) );
 	$today  = gmdate( 'Ymd' ) === $count['day'] ? $count['n'] : 0;
-	echo '<div class="wrap"><h1>WP Secure</h1>' . ( $msg ? '<div class="notice notice-info"><p>' . esc_html( $msg ) . '</p></div>' : '' ) . '<form method="post">';
+	echo '<div class="wrap"><h1>Aladdin Secure</h1>' . ( $msg ? '<div class="notice notice-info"><p>' . esc_html( $msg ) . '</p></div>' : '' ) . '<form method="post">';
 	wp_nonce_field( 'wps_settings' );
 	echo '<table class="form-table"><tr><th>Brevo API key</th><td>';
 	if ( defined( 'BREVO_API_KEY' ) ) {

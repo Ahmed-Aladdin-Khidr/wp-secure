@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: WP Secure Scanner
+ * Plugin Name: Aladdin Secure Scanner
  * Description: Free public-signal security check for WordPress sites. Shortcode: [wps_scanner]
  * Version: 0.1.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ final class WPS_Scanner {
 	const ANON_LIMIT = 3;   // scans per 24h per hashed IP
 	const USER_LIMIT = 20;  // scans per 24h per account
 	const BURST      = 5;   // max scans per 10 min per IP, everyone
-	const UA     = 'WP-Secure-Scanner/0.1 (+https://secure.aladdinpop.com/scanner/)';
+	const UA     = 'Aladdin-Secure-Scanner/0.1 (+https://secure.aladdinpop.com/scanner/)';
 
 	/** @var array host => pinned IP for the current scan */
 	private $pins = array();

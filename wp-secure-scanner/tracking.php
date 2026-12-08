@@ -58,7 +58,7 @@ add_action( 'wp_body_open', function () {
 add_filter( 'manage_users_columns', function ( $c ) { $c['wps_ga_uid'] = 'GA user_id'; return $c; } );
 add_filter( 'manage_users_custom_column', function ( $v, $col, $uid ) { return 'wps_ga_uid' === $col ? esc_html( wps_ga_uid( $uid ) ) : $v; }, 10, 3 );
 
-// Settings: Settings > WP Secure tracking.
+// Settings: Settings > Aladdin Secure tracking.
 add_action( 'admin_init', function () {
 	register_setting( 'general', 'wps_gtm_id', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ) );
 	add_settings_field( 'wps_gtm_id', 'GTM container id', function () {

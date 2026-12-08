@@ -1,7 +1,7 @@
-// WP Secure scan worker: same public checks as the PHP plugin, for hosts that block outgoing HTTP.
+// Aladdin Secure scan worker: same public checks as the PHP plugin, for hosts that block outgoing HTTP.
 // Auth: X-WPS-Secret header must equal the WPS_SECRET secret. Rate limits are enforced by the WP plugin
 // (per hashed IP / per account); the worker adds a per-target burst guard via the Cache API.
-const UA = 'WP-Secure-Scanner/0.2 (+https://secure.aladdinpop.com/scanner/)';
+const UA = 'Aladdin-Secure-Scanner/0.2 (+https://secure.aladdinpop.com/scanner/)';
 const BAD_HOST = /(^|\.)(localhost|local|internal|lan|home|corp|test|invalid)$/;
 const CHALLENGE = /\/aes\.js|slowAES|Just a moment\.\.\.|cf-chl|challenge-platform|captcha/i;
 
@@ -101,7 +101,7 @@ export async function scan(host) {
 
 export default {
   async fetch(req, env) {
-    if (req.method !== 'POST') return new Response('WP Secure scan worker', { status: 405 });
+    if (req.method !== 'POST') return new Response('Aladdin Secure scan worker', { status: 405 });
     if (!env.WPS_SECRET || req.headers.get('x-wps-secret') !== env.WPS_SECRET) return Response.json({ error: 'forbidden' }, { status: 403 });
     if (new URL(req.url).pathname === '/mail') {
       if (!env.BREVO_API_KEY) return Response.json({ error: 'no key' }, { status: 503 });

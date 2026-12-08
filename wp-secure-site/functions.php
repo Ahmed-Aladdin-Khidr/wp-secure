@@ -1,14 +1,13 @@
 <?php
 /**
- * WP Secure theme: plans CPT, ACF fields, [wps_plans] shortcode, light hardening.
+ * Aladdin Secure theme: plans CPT, ACF fields, [wps_plans] shortcode, light hardening.
  */
 defined( 'ABSPATH' ) || exit;
+require __DIR__ . '/inc-seo.php';
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'wp-secure', get_stylesheet_uri(), array(), filemtime( get_stylesheet_directory() . '/style.css' ) );
-	wp_register_script( 'wp-secure-reveal', '', array(), '1', true );
-	wp_enqueue_script( 'wp-secure-reveal' );
-	wp_add_inline_script( 'wp-secure-reveal', "(function(){if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');o.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.wps-card,.wps-sec-title').forEach(function(el){el.classList.add('wps-reveal');o.observe(el);});})();" );
+	wp_enqueue_script( 'wp-secure-site', get_theme_file_uri( 'assets/js/site.js' ), array(), filemtime( get_theme_file_path( 'assets/js/site.js' ) ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 } );
 
 add_action( 'init', function () {
@@ -87,3 +86,18 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 } );
+
+// Login page in the brand style.
+add_action( 'login_enqueue_scripts', function () {
+	$m = get_theme_file_uri( 'assets/brand/mark.svg' );
+	echo '<style>body.login{background:#0b0b2b radial-gradient(700px 400px at 70% 10%,#2a237088,transparent 60%);font-family:Inter,system-ui,sans-serif}
+	#login h1 a{background:url(' . esc_url( $m ) . ') center/contain no-repeat;width:96px;height:96px}
+	.login form{background:#fbf6ea;border:1px solid #e7b54a;border-radius:16px;box-shadow:0 30px 60px -30px #000}
+	.login .button-primary{background:linear-gradient(135deg,#f6d58a,#e7b54a);border:0;color:#1a1300;font-weight:700;border-radius:10px;text-shadow:none}
+	.login #nav a,.login #backtoblog a,.login .privacy-policy-link{color:#e6e3f7!important}
+	.login label{color:#1c1a3a}</style>';
+} );
+add_filter( 'login_headerurl', function () { return home_url( '/' ); } );
+add_filter( 'login_headertext', function () { return 'Aladdin Secure'; } );
+// Site Icon (set in Customizer) drives wp-admin/login; theme prints its own set on the front end.
+add_action( 'wp', function () { if ( ! is_admin() ) { remove_action( 'wp_head', 'wp_site_icon', 99 ); } } );

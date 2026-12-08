@@ -24,37 +24,40 @@ function wps_cards( $items ) {
 	return wps_html( $h . '</div>' );
 }
 
-function wps_icards( $items ) {
+function wps_icards( $items, $cls = '' ) {
 	$h = '<div class="wps-plans">';
-	foreach ( $items as $i ) { $h .= '<div class="wps-card"><span class="wps-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' . $i[2] . '</svg></span><h3>' . $i[0] . '</h3><p>' . $i[1] . '</p></div>'; }
+	foreach ( $items as $i ) { $h .= '<div class="wps-card wps-tilt ' . $cls . '"><span class="wps-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' . $i[2] . '</svg></span><h3>' . $i[0] . '</h3><p>' . $i[1] . '</p></div>'; }
 	return wps_html( $h . '</div>' );
 }
-$I = array( 'search' => '<path d="M11 4a7 7 0 1 0 4.4 12.4l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>', 'lock' => '<path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/>', 'pulse' => '<path d="M3 12h4l2-5 4 10 2-5h6v2h-4.7L13 19 9 9l-.7 3H3z"/>' );
-$check = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
-$sample = '<aside class="wps-sample-card" aria-label="Sample scan result"><header><div><div class="wps-sample">Sample result</div><strong>example-shop.com</strong></div><div class="wps-score" aria-label="Score 61 of 100">61</div></header><ul>'
-	. '<li><span>REST API lists 3 usernames</span><span class="wps-pill hi">Fail · medium</span></li>'
-	. '<li><span>xmlrpc.php answers requests</span><span class="wps-pill hi">Fail · medium</span></li>'
-	. '<li><span>4 security headers missing</span><span class="wps-pill hi">Fail · medium</span></li>'
-	. '<li><span>WordPress version in meta tag</span><span class="wps-pill med">Warn · low</span></li>'
-	. '<li><span>HTTPS + redirect</span><span class="wps-pill ok">Pass</span></li></ul></aside>';
+function wps_title( $h, $p = '' ) { return wps_html( '<div class="wps-sec-title"><h2>' . $h . '</h2><div class="wps-orn" aria-hidden="true"><i></i></div>' . ( $p ? '<p>' . $p . '</p>' : '' ) . '</div>' ); }
+$I = array(
+	'search' => '<path d="M11 4a7 7 0 1 0 4.4 12.4l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>',
+	'lock'   => '<path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/>',
+	'lamp'   => '<path d="M2 15c1.5 0 3-1 5-1h7c1 0 2-1 3.5-1.5 1.2-.3 1.7.3 1.1.9L17 16c-.6 1.1-1.7 2-3.4 2H9c-1.7 0-2.3-.6-3.4-.6H3c-1 0-1.6-.5-1-2.4zM8 20h8v1.6H8zM12 11c-1.6-1.5-.8-3 .8-3.8s1.6-2.3 0-3.2" /><path d="M12 11c-1.6-1.5-.8-3 .8-3.8s1.6-2.3 0-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+);
+$star = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>';
+$lamp = '<svg class="wps-lamp3d" viewBox="0 0 64 64" role="img" aria-label="Lamp-shield emblem"><defs><linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3bb8"/><stop offset=".6" stop-color="#211c63"/><stop offset="1" stop-color="#0e0c33"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#e7b54a"/><stop offset="1" stop-color="#a8721a"/></linearGradient><linearGradient id="ht" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#ccfbf1"/></linearGradient><radialGradient id="hl" cx=".35" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'
+	. '<path d="M32 3 8 12v17c0 15.5 10.2 28 24 32 13.8-4 24-16.5 24-32V12L32 3z" fill="url(#hs)" stroke="url(#hg)" stroke-width="2.2"/><path d="M32 3 8 12v17c0 15.5 10.2 28 24 32z" fill="url(#hl)"/><path d="M32 3v58c13.8-4 24-16.5 24-32V12z" fill="#000" opacity=".18"/>'
+	. '<path class="smoke" d="M33 40c-6-3-8-8-4-12 3-3 9-2 9-7 0-3-3-5-6-5 5-1 10 2 10 7 0 6-7 6-8 10-1 3 1 5 3 6" fill="none" stroke="url(#ht)" stroke-width="2.6" stroke-linecap="round"/><circle cx="41" cy="12.5" r="1.6" fill="#f6d58a"/><circle cx="22" cy="20" r=".9" fill="#fff"/><circle cx="45" cy="26" r=".7" fill="#fff"/>'
+	. '<path d="M17 44c3 0 5-2 9-2h13c2 0 3-2 6-3 2-.6 3 .5 2 1.6L44 44c-1 2-3 4-6 4H28c-3 0-4-1-6-1h-3c-1.5 0-3-.8-2-3z" fill="url(#hg)"/><path d="M27 42c0-2 3-3 6-3s5 1 5 3" fill="none" stroke="url(#hg)" stroke-width="2"/><rect x="26" y="48" width="12" height="3" rx="1.5" fill="url(#hg)"/></svg>';
+$art = '<div class="wps-art" aria-hidden="false"><div class="wps-halo"></div>' . $lamp
+	. '<div class="wps-chip wps-glass c1"><span class="wps-gem emerald"></span>HTTPS + redirect</div>'
+	. '<div class="wps-chip wps-glass c2"><span class="wps-gem ruby"></span>Users exposed via REST</div>'
+	. '<div class="wps-chip wps-glass c3"><span class="wps-gem amber"></span>Version in meta tag</div></div>';
 $home = wps_section(
-	wps_html( '<div class="wps-hero-grid"><div><span class="wps-kicker">Free WordPress security scan</span><h1>Your WordPress site is a target. Let\'s make it a hard one.</h1><p class="wps-lead">See what attackers can already see, with a fix for every finding. Then let us harden it, or do it yourself.</p>' )
+	wps_html( '<div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><div class="wps-hero-grid"><div><span class="wps-kicker">' . $star . ' Your WordPress security genie</span><h1>Make a wish: <span class="wps-gt">scan your site</span> before attackers do.</h1><p class="wps-lead">Nine real checks on what anyone can see from outside, each with a severity and a clear fix. Then I can harden it for you, or you do it yourself.</p>' )
 	. "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n"
-	. wps_html( '<div class="wps-trust"><span>' . $check . 'Public signals only</span><span>' . $check . 'A fix for every finding</span><span>' . $check . 'Open-source scanner</span></div></div>' . $sample . '</div>' ),
+	. wps_html( '<div class="wps-trust"><span>' . $star . 'Public signals only</span><span>' . $star . 'A fix for every finding</span><span>' . $star . 'Open-source scanner</span></div></div>' . $art . '</div>' ),
 	'', 'wps-hero'
 )
-. wps_section( wps_html( '<div class="wps-sec-title"><h2>What we check, fix and watch</h2><p>Three services, one goal: fewer ways in.</p></div>' ) . wps_icards( array(
-	array( 'Security audit', 'Headers, TLS, exposed files, user enumeration, plugin risk and admin accounts, with a report ranked by severity.', $I['search'] ),
-	array( 'Hardening', 'We apply the fixes: headers, XML-RPC, login limits, 2FA, file permissions and least-privilege roles.', $I['lock'] ),
-	array( 'Monthly care', 'Updates, off-site backups, uptime checks and a short monthly report in plain English.', $I['pulse'] ),
-) ) )
-. wps_section( wps_html( '<div class="wps-sec-title"><h2>How it works</h2></div>' ) . wps_icards( array(
-	array( '1. Scan', 'Run the free scanner on a site you own. It reads only public signals.', $I['search'] ),
-	array( '2. Plan', 'Pick an audit, a one-off hardening or monthly care.', $I['lock'] ),
-	array( '3. Fixed', 'We fix, then re-scan so you can see the before and after.', $I['pulse'] ),
-) ), 'mist' )
-. wps_section( wps_html( '<div class="wps-sec-title"><h2>Plans</h2><p>Starting prices. Final quote depends on site size.</p></div>' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" )
-. wps_section( wps_html( '<div class="wps-sec-title"><h2>See your score now</h2><p>Free, no sign-up. Only scan sites you own or may test.</p></div>' ) . '<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/scanner/">Scan my site</a></div><!-- /wp:button --></div><!-- /wp:buttons -->', 'mist' );
+. wps_section( wps_title( 'Three wishes for a safer site', 'Audit, hardening and care: what I check, fix and watch.' ) . wps_icards( array(
+	array( 'Security audit', 'Headers, TLS, exposed files, user enumeration, plugin risk and admin accounts, in a report ranked by severity.', $I['search'] ),
+	array( 'Hardening', 'The fixes applied: headers, XML-RPC, login limits, 2FA, file permissions and least-privilege roles.', $I['lock'] ),
+	array( 'Monthly care', 'Updates, off-site backups, uptime checks and a short plain-English report every month.', $I['lamp'] ),
+) ), '', 'wps-arch-top' )
+. wps_section( wps_title( 'How it works' ) . wps_html( '<div class="wps-plans"><div class="wps-step"><div class="n">I</div><h3>Rub the lamp</h3><p>Run the free scan on a site you own.</p></div><div class="wps-step"><div class="n">II</div><h3>Pick a plan</h3><p>Audit, one-off hardening or monthly care.</p></div><div class="wps-step"><div class="n">III</div><h3>Wish granted</h3><p>Fixes applied, then a re-scan shows the before and after.</p></div></div>' ), 'mist', 'wps-arch-top' )
+. wps_section( wps_title( 'Plans', 'Starting prices. You get a fixed quote before any work starts.' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n", '', 'wps-arch-top' )
+. wps_section( wps_title( 'Questions' ) . "<!-- wp:shortcode -->[wps_faq]<!-- /wp:shortcode -->\n" . wps_html( '<div class="wps-cta-band" style="margin-top:3rem"><h2>Ready to rub the lamp?</h2><p>Free, no sign-up. Only scan sites you own or may test.</p><div class="wp-block-buttons is-content-justification-center is-layout-flex" style="justify-content:center"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/scanner/">Scan my site</a></div></div></div>' ), 'mist', 'wps-arch-top' );
 $home_id = wps_page( 'home', 'Home', $home );
 
 wps_page( 'services', 'Services',
@@ -64,12 +67,13 @@ wps_page( 'services', 'Services',
 	. wps_h( 'Monthly care' ) . wps_p( 'Core, plugin and theme updates tested on staging, daily off-site backups, uptime and malware monitoring, and a short monthly report.' )
 	. wps_btn( 'Compare plans', '/pricing/' )
 );
-wps_page( 'pricing', 'Pricing', wps_p( 'Starting prices. The final quote depends on site size and plugins; you get it before any work starts.' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" );
+wps_page( 'pricing', 'Pricing', wps_p( 'Starting prices. The final quote depends on site size and plugins; you get it before any work starts.' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" . wps_h( 'Questions' ) . "<!-- wp:shortcode -->[wps_faq]<!-- /wp:shortcode -->\n" );
 wps_page( 'scanner', 'Free WordPress security scanner', wps_p( 'Enter a site you own or are authorised to test. We check only public signals: HTTPS, security headers, exposed versions and files, XML-RPC, user enumeration, directory listing and the login page.' ) . "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n" );
 wps_page( 'about', 'About',
-	wps_p( 'WP Secure is a small WordPress security practice: audits, hardening and monthly care for business sites that cannot afford a breach or a week offline.' )
-	. wps_p( 'We believe security advice should be specific and checkable. That is why the scanner is free and its code is public: you can see exactly what it looks at.' )
-	. wps_p( 'This site is a showcase project built with a custom block theme, a custom scanner plugin and ACF-powered plans.' )
+	wps_p( 'Aladdin Secure is a WordPress security service built by <strong>Ahmed Aladdin</strong>, a WordPress developer. It offers audits, hardening and monthly care for business sites that cannot afford a breach or a week offline.' )
+	. wps_p( 'Security advice should be specific and checkable. That is why the scanner is free and its code is public: you can see exactly what it looks at.' )
+	. wps_h( 'Built by Ahmed Aladdin' ) . wps_p( 'I build and harden WordPress sites: custom themes and plugins, performance and security. This site itself is a custom block theme, a scanner plugin I wrote and ACF-powered plans.' )
+	. wps_p( '<a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">Portfolio: aladdinpop.com</a> · <a href="https://github.com/Ahmed-Aladdin-Khidr/wp-secure">Source on GitHub</a>' )
 );
 wps_page( 'contact', 'Contact', wps_p( 'Tell us about your site. We reply within one business day.' ) . "<!-- wp:shortcode -->[wps_contact]<!-- /wp:shortcode -->\n" );
 wps_page( 'privacy', 'Privacy',
@@ -115,8 +119,8 @@ foreach ( $plans as $pl ) {
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home_id );
 update_option( 'page_for_posts', $blog_id );
-update_option( 'blogname', 'WP Secure' );
-update_option( 'blogdescription', 'WordPress security audits, hardening and care' );
+update_option( 'blogname', 'Aladdin Secure' );
+update_option( 'blogdescription', 'Your WordPress security genie' );
 update_option( 'permalink_structure', '/%postname%/' );
 
 $nav = '';

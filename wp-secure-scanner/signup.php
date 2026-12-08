@@ -69,7 +69,7 @@ function wps_signup_rest( WP_REST_Request $r ) {
 		$tok = wp_generate_password( 32, false );
 		update_user_meta( $uid, 'wps_optin_token', wp_hash( $tok ) );
 		$link = add_query_arg( array( 'u' => $uid, 't' => $tok ), rest_url( 'wps/v1/confirm' ) );
-		$st   = wps_send_mail( $email, 'Confirm your WP Secure emails', "Click to confirm you want security tips and offers:\n\n$link\n\nIgnore this email if it wasn't you." );
+		$st   = wps_send_mail( $email, 'Confirm your Aladdin Secure emails', "Click to confirm you want security tips and offers:\n\n$link\n\nIgnore this email if it wasn't you." );
 		$sent = 'sent' === $st;
 		update_user_meta( $uid, 'wps_optin_mail', $st );
 		$msg .= $sent ? ' Check your inbox to confirm email updates.' : ' (We could not send the confirmation email right now; email updates stay off until confirmed.)';
