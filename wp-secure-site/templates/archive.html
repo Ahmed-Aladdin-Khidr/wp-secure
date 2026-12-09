@@ -1,0 +1,29 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"section","className":"wps-hero wps-page-hero","layout":{"type":"constrained","contentSize":"880px"}} -->
+<section class="wp-block-group wps-hero wps-page-hero"><!-- wp:html --><div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><img class="wps-page-lamp" src="/wp-content/themes/wp-secure-site/assets/brand/mark.svg" width="72" height="72" alt=""><!-- /wp:html -->
+<!-- wp:query-title {"type":"archive","textAlign":"center"} /-->
+<!-- wp:term-description {"textAlign":"center","className":"wps-lead"} /-->
+<!-- wp:html --><div class="wps-tent-bottom" aria-hidden="true"></div><!-- /wp:html --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"main","className":"wps-page-main wps-blog","layout":{"type":"default"}} -->
+<main class="wp-block-group wps-page-main wps-blog"><!-- wp:query {"queryId":1,"query":{"perPage":12,"postType":"post","inherit":true}} -->
+<div class="wp-block-query"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"wps-card wps-post-card","layout":{"type":"default"}} -->
+<div class="wp-block-group wps-card wps-post-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"medium_large"} /-->
+<!-- wp:group {"className":"wps-post-card-body","layout":{"type":"default"}} -->
+<div class="wp-block-group wps-post-card-body"><!-- wp:post-terms {"term":"category","className":"wps-chip-cat"} /-->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+<!-- wp:post-excerpt {"excerptLength":22} /-->
+<!-- wp:group {"className":"wps-meta","layout":{"type":"flex"}} -->
+<div class="wp-block-group wps-meta"><!-- wp:post-date /--><!-- wp:shortcode -->[wps_readtime]<!-- /wp:shortcode --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:html --><div class="wps-card wps-empty"><h2>Nothing here yet</h2><p>No posts match. Try the <a href="/blog/">blog</a> or run a <a href="/scanner/">free scan</a>.</p></div><!-- /wp:html -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

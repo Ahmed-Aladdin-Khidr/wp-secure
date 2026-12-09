@@ -9,7 +9,7 @@ add_shortcode( 'wps_signup', function () {
 	wp_enqueue_style( 'wps-scanner', plugins_url( 'assets/scanner.css', __FILE__ ), array(), '0.2.0' );
 	wp_enqueue_script( 'wps-signup', plugins_url( 'assets/signup.js', __FILE__ ), array(), '0.2.0', true );
 	wp_localize_script( 'wps-signup', 'WPSU', array( 'endpoint' => esc_url_raw( rest_url( 'wps/v1/signup' ) ) ) );
-	return '<form class="wps-signup wps-card" novalidate><h3>Create a free account</h3><p>Save your scans and get alerts when your score drops.</p>'
+	return '<form class="wps-signup wps-card" novalidate><h2 class="wps-form-title">Create a free account</h2><p>Save your scans and get alerts when your score drops.</p>'
 		. '<label class="wps-sm" for="wps-su-email">Email</label><input class="wps-email" id="wps-su-email" name="email" type="email" required maxlength="190">'
 		. '<label class="wps-sm" for="wps-su-pass">Password (10+ characters)</label><input class="wps-email" id="wps-su-pass" name="password" type="password" required minlength="10" autocomplete="new-password">'
 		. '<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'

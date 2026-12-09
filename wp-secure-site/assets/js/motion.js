@@ -1,8 +1,9 @@
 /* Aladdin Secure motion module: magical entrances + Ask-the-Genie FAQ. Transform/opacity only. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('load', function () { setTimeout(function () { document.documentElement.classList.add('wps-ready'); }, 1200); });
   var groups = [
-    ['.wps-hero .wps-kicker,.wps-hero h1,.wps-hero .wps-lead,.wps-hero .wps-scan,.wps-hero .wps-trust,.wps-chip', 'summon'],
+    ['.wps-hero .wps-kicker,.wps-hero .wps-lead,.wps-hero .wps-scan,.wps-hero .wps-trust,.wps-chip', 'summon'],
     ['.wps-arch-top:not(.has-mist-background-color) .wps-plans>.wps-card:not(.wps-plan)', 'carpet'],
     ['.wps-step', 'carpet'],
     ['.wps-plan', 'descend'],

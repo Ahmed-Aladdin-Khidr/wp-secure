@@ -105,7 +105,7 @@ add_filter( 'robots_txt', function ( $o ) {
 	return "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /account/\n\nSitemap: " . home_url( '/wp-sitemap.xml' ) . "\n";
 }, 99 );
 add_filter( 'wp_robots', function ( $r ) {
-	if ( is_page( array( 'account', 'privacy' ) ) || is_search() || is_404() ) {
+	if ( is_page( 'account' ) || is_search() || is_404() ) {
 		$r['noindex'] = true;
 	}
 	return $r;
