@@ -25,3 +25,13 @@
 .wps-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .wps-success{padding:1rem;border-radius:12px;background:#ecfdf5;border:1px solid #10b981;color:#064e3b}
 .wps-row input,.wps-email{border-radius:10px!important}
+.wps-grade{display:inline-block;font:700 1rem/1 Cinzel,Georgia,serif;padding:.35rem .7rem;border-radius:8px;background:#1b1b4d;color:#f6d58a;margin-bottom:.3rem}
+.wps-grade-A,.wps-grade-B{background:#047857;color:#fff}.wps-grade-C,.wps-grade-D{background:#b45309;color:#fff}.wps-grade-E,.wps-grade-F{background:#be123c;color:#fff}
+.wps-cats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.wps-cat{font-size:.8rem;padding:.25rem .6rem;border-radius:99px;background:#fff;border:1px solid #e8dcc0}
+.wps-cat strong{text-transform:capitalize}
+.wps-list details summary{cursor:pointer;list-style:none}.wps-list details summary::-webkit-details-marker{display:none}
+.wps-evi code,.wps-list code,.wps-fixes code{font-size:.82rem;white-space:pre-wrap;word-break:break-word;background:#f3ead3;padding:.1rem .3rem;border-radius:4px}
+.wps-sev-pass{background:#d1fae5!important;color:#047857!important}.wps-sev-unknown,.wps-sev-info{background:#dbeafe!important;color:#1d4ed8!important}
+.wps-report-tools{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+@media print{body.wps-printing header,body.wps-printing footer,body.wps-printing .wps-form,body.wps-printing .wps-helpme,body.wps-printing .wps-cta,body.wps-printing .wps-report-tools,body.wps-printing .wps-trail,body.wps-printing .wps-top,body.wps-printing .wps-art{display:none!important}body.wps-printing .wps-scroll{box-shadow:none;animation:none}body.wps-printing .wps-hero{background:#fff!important;color:#000}body.wps-printing *{animation:none!important}}

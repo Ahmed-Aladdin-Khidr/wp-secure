@@ -1,0 +1,588 @@
+{
+ "site": "https://blog.ted.com",
+ "scanned_at": "2026-12-08T23:57:01.905Z",
+ "engine": "aladdin-secure/0.3",
+ "requests": 29,
+ "request_budget": 40,
+ "isWp": false,
+ "plugins": [],
+ "themes": [],
+ "latest": "7.2",
+ "score": 91,
+ "grade": "A",
+ "categories": {
+  "https": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 1
+  },
+  "headers": {
+   "pass": 5,
+   "warn": 1,
+   "fail": 1,
+   "info": 1,
+   "unknown": 1
+  },
+  "leaks": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "core": {
+   "pass": 0,
+   "warn": 0,
+   "fail": 0,
+   "info": 1,
+   "unknown": 0
+  },
+  "plugins": {
+   "pass": 0,
+   "warn": 0,
+   "fail": 0,
+   "info": 1,
+   "unknown": 0
+  },
+  "files": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "users": {
+   "pass": 4,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "login": {
+   "pass": 2,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "reputation": {
+   "pass": 2,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 1
+  },
+  "dns": {
+   "pass": 2,
+   "warn": 1,
+   "fail": 0,
+   "info": 2,
+   "unknown": 0
+  }
+ },
+ "top5": [
+  {
+   "id": "permpol",
+   "label": "Permissions-Policy",
+   "severity": "low",
+   "fix": "Send `Permissions-Policy: camera=(), microphone=(), geolocation=()`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules."
+  },
+  {
+   "id": "server_leak",
+   "label": "Server / X-Powered-By version leak",
+   "severity": "low",
+   "fix": "Set `expose_php = Off` in php.ini and `ServerTokens Prod` (Apache) or `server_tokens off` (nginx)."
+  },
+  {
+   "id": "dmarc",
+   "label": "DMARC",
+   "severity": "low",
+   "fix": "Add `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:you@domain` and move to p=reject when reports are clean."
+  }
+ ],
+ "checks": [
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "http://blog.ted.com/",
+    "detail": "301 → https://blog.ted.com/"
+   },
+   "why": "",
+   "fix": "",
+   "id": "https_redirect",
+   "label": "HTTP to HTTPS redirect",
+   "detail": "301 → https://blog.ted.com/"
+  },
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "max-age=31557600"
+   },
+   "why": "Short max-age leaves a downgrade window.",
+   "fix": "Use max-age of at least 15552000 (180 days), ideally 31536000, with includeSubDomains.",
+   "id": "hsts",
+   "label": "HSTS",
+   "detail": "max-age=31557600"
+  },
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "no http:// resources"
+   },
+   "why": "Insecure resources on an HTTPS page can be tampered with and trigger browser warnings.",
+   "fix": "Replace http:// asset URLs with https:// (Better Search Replace on the database, then clear caches).",
+   "id": "mixed",
+   "label": "Mixed content on the home page",
+   "detail": "no http:// resources"
+  },
+  {
+   "category": "https",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "cert",
+   "label": "Certificate expiry",
+   "detail": "Could not check: Certificate Transparency lookup (crt.sh) did not answer"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "base-uri 'self'; object-src 'none'"
+   },
+   "why": "CSP limits what scripts can run, which blunts cross-site scripting.",
+   "fix": "Start with `Content-Security-Policy-Report-Only` listing your script/style origins, then enforce. Avoid unsafe-inline where you can.",
+   "id": "csp",
+   "label": "Content-Security-Policy",
+   "detail": "base-uri 'self'; object-src 'none'"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "SAMEORIGIN"
+   },
+   "why": "Other sites could frame your pages and trick users into clicks.",
+   "fix": "Send `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors 'self'`).",
+   "id": "xfo",
+   "label": "Clickjacking protection",
+   "detail": "SAMEORIGIN"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "nosniff"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `X-Content-Type-Options: nosniff`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "xcto",
+   "label": "X-Content-Type-Options",
+   "detail": "nosniff"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "strict-origin-when-cross-origin"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `Referrer-Policy: strict-origin-when-cross-origin`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "refpol",
+   "label": "Referrer-Policy",
+   "detail": "strict-origin-when-cross-origin"
+  },
+  {
+   "category": "headers",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "header not set"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `Permissions-Policy: camera=(), microphone=(), geolocation=()`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "permpol",
+   "label": "Permissions-Policy",
+   "detail": "header not set"
+  },
+  {
+   "category": "headers",
+   "status": "warn",
+   "severity": "low",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "Server: nginx/1.27.5"
+   },
+   "why": "Exact versions help attackers pick known exploits.",
+   "fix": "Set `expose_php = Off` in php.ini and `ServerTokens Prod` (Apache) or `server_tokens off` (nginx).",
+   "id": "server_leak",
+   "label": "Server / X-Powered-By version leak",
+   "detail": "Server: nginx/1.27.5"
+  },
+  {
+   "category": "headers",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "php_eol",
+   "label": "PHP version",
+   "detail": "Could not check: PHP version is not exposed in headers (good)"
+  },
+  {
+   "category": "headers",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "no WAF/CDN signature seen"
+   },
+   "why": "A firewall/CDN in front absorbs attacks and bad bots.",
+   "fix": "Consider Cloudflare (free) or a security plugin firewall.",
+   "id": "waf",
+   "label": "WAF / CDN",
+   "detail": "no WAF/CDN signature seen"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "no cookies set on the home page"
+   },
+   "why": "Cookies without Secure/HttpOnly/SameSite are easier to steal or misuse.",
+   "fix": "Set Secure, HttpOnly and SameSite=Lax on cookies (session.cookie_* in php.ini, or the plugin that sets them).",
+   "id": "cookies",
+   "label": "Cookie flags",
+   "detail": "no cookies set on the home page"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/readme.html",
+    "detail": "HTTP 404"
+   },
+   "why": "",
+   "fix": "",
+   "id": "readme",
+   "label": "readme.html present",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/license.txt",
+    "detail": "HTTP 404"
+   },
+   "why": "Confirms WordPress; low risk on its own.",
+   "fix": "Remove license.txt after updates if you want less fingerprinting.",
+   "id": "license",
+   "label": "license.txt present",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "core",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "no WordPress fingerprints found"
+   },
+   "why": "",
+   "fix": "",
+   "id": "core_version",
+   "label": "WordPress core version",
+   "detail": "no WordPress fingerprints found"
+  },
+  {
+   "category": "plugins",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "none visible in the HTML"
+   },
+   "why": "Only plugins that load assets on the home page are visible from outside.",
+   "fix": "",
+   "id": "plugins_seen",
+   "label": "Plugins and themes seen",
+   "detail": "none visible in the HTML"
+  },
+  {
+   "category": "files",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "15 common paths checked, none exposed"
+   },
+   "why": "",
+   "fix": "",
+   "id": "files",
+   "label": "Exposed backups, configs and tools",
+   "detail": "15 common paths checked, none exposed"
+  },
+  {
+   "category": "files",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/wp-content/uploads/",
+    "detail": "HTTP 404"
+   },
+   "why": "Anyone can browse every file in the folder.",
+   "fix": "Add `Options -Indexes` to .htaccess (Apache) or `autoindex off;` (nginx), or drop an empty index.php in the folder.",
+   "id": "listing_uploads",
+   "label": "Directory listing (/wp-content/uploads/)",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "files",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/wp-content/plugins/",
+    "detail": "HTTP 404"
+   },
+   "why": "Anyone can browse every file in the folder.",
+   "fix": "Add `Options -Indexes` to .htaccess (Apache) or `autoindex off;` (nginx), or drop an empty index.php in the folder.",
+   "id": "listing_plugins",
+   "label": "Directory listing (/wp-content/plugins/)",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "users",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/wp-json/wp/v2/users",
+    "detail": "HTTP 404"
+   },
+   "why": "Usernames are half of a login; attackers use them for password guessing.",
+   "fix": "Hide the endpoint for visitors: `add_filter('rest_endpoints', fn($e) => is_user_logged_in() ? $e : array_diff_key($e, array_flip(['/wp/v2/users','/wp/v2/users/(?P<id>[\\d]+)'])));`",
+   "id": "rest_users",
+   "label": "REST API user list",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "users",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/?author=1",
+    "detail": "HTTP 301"
+   },
+   "why": "Reveals a real username.",
+   "fix": "Redirect `?author=` for visitors in `template_redirect`, or block it at the firewall.",
+   "id": "author_enum",
+   "label": "?author= enumeration",
+   "detail": "HTTP 301"
+  },
+  {
+   "category": "users",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fblog.ted.com%2F",
+    "detail": "HTTP 404"
+   },
+   "why": "Shows the display name of the author (low risk if it differs from the login).",
+   "fix": "Make display names different from login names (Users → Profile → Display name).",
+   "id": "oembed_author",
+   "label": "oEmbed author name",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "users",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/wp-sitemap-users-1.xml",
+    "detail": "HTTP 404"
+   },
+   "why": "The core sitemap lists author slugs (often the login).",
+   "fix": "`add_filter('wp_sitemaps_add_provider', fn($p,$n) => 'users' === $n ? false : $p, 10, 2);`",
+   "id": "sitemap_users",
+   "label": "Users in the XML sitemap",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "login",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/wp-login.php",
+    "detail": "HTTP 404"
+   },
+   "why": "A public login form with no limits invites password guessing.",
+   "fix": "Add login rate limiting and 2FA (e.g. Limit Login Attempts Reloaded + Two-Factor), or put the login behind Cloudflare Turnstile. This is a signature check only; nothing was tested.",
+   "id": "login",
+   "label": "Login page (/wp-login.php)",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "login",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/xmlrpc.php",
+    "detail": "HTTP 404"
+   },
+   "why": "system.multicall lets attackers try hundreds of passwords in one request; pingbacks can be abused for DDoS.",
+   "fix": "Disable it unless Jetpack/the mobile app needs it: `add_filter('xmlrpc_enabled','__return_false');` and block /xmlrpc.php at the server.",
+   "id": "xmlrpc",
+   "label": "XML-RPC (xmlrpc.php)",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "no PHP notices in the HTML"
+   },
+   "why": "Error messages leak file paths and code details.",
+   "fix": "In wp-config.php: `define('WP_DEBUG_DISPLAY', false);` and `@ini_set('display_errors', 0);`",
+   "id": "debug_display",
+   "label": "PHP errors shown in pages",
+   "detail": "no PHP notices in the HTML"
+  },
+  {
+   "category": "reputation",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "no known miner/malicious script hosts"
+   },
+   "why": "Crypto-miner scripts usually mean the site is compromised.",
+   "fix": "Treat the site as hacked: restore a clean backup, update everything, change all passwords and keys.",
+   "id": "bad_scripts",
+   "label": "Suspicious external scripts",
+   "detail": "no known miner/malicious script hosts"
+  },
+  {
+   "category": "reputation",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://blog.ted.com/",
+    "detail": "none found"
+   },
+   "why": "Hidden pharma/casino links are a classic SEO-spam infection.",
+   "fix": "Find the injected code (theme files, options table, widgets), clean it, then update and rotate passwords.",
+   "id": "spam_links",
+   "label": "Hidden spam links",
+   "detail": "none found"
+  },
+  {
+   "category": "reputation",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "safe_browsing",
+   "label": "Google Safe Browsing",
+   "detail": "Could not check: no Safe Browsing API key configured"
+  },
+  {
+   "category": "dns",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "dns:ted.com",
+    "detail": "v=spf1 include:aspmx.sailthru.com include:spf.mandrillapp.com include:_spf.google.com include:_spf.intacct.com include:et._spf.pardot.com exists:%{i}._spf.mta.salesforce.com include:mail.zendesk.com ip4:108.60.129.112/28 ~all"
+   },
+   "why": "Without SPF anyone can send mail that looks like it comes from your domain.",
+   "fix": "Publish one TXT record like `v=spf1 include:<your mail provider> -all`.",
+   "id": "spf",
+   "label": "SPF",
+   "detail": "v=spf1 include:aspmx.sailthru.com include:spf.mandrillapp.com include:_spf.google.com include:_spf.intacct.com include:et._spf.pardot.com exists:%{i}._spf.mta.salesforce.com include:mail.zendesk.com ip4:108.60.129.112/28 ~all"
+  },
+  {
+   "category": "dns",
+   "status": "warn",
+   "severity": "low",
+   "evidence": {
+    "url": "dns:_dmarc.ted.com",
+    "detail": "v=DMARC1; p=none; pct=100; rua=mailto:re+ld47nrddppg@dmarc.postmarkapp.com; sp=none;"
+   },
+   "why": "DMARC tells mail servers to reject spoofed mail from your domain.",
+   "fix": "Add `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:you@domain` and move to p=reject when reports are clean.",
+   "id": "dmarc",
+   "label": "DMARC",
+   "detail": "v=DMARC1; p=none; pct=100; rua=mailto:re+ld47nrddppg@dmarc.postmarkapp.com; sp=none;"
+  },
+  {
+   "category": "dns",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "dns:ted.com",
+    "detail": "selector \"google\" found"
+   },
+   "why": "DKIM signs your mail so it is not treated as spoofed.",
+   "fix": "",
+   "id": "dkim",
+   "label": "DKIM (common selectors)",
+   "detail": "selector \"google\" found"
+  },
+  {
+   "category": "dns",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "dns:ted.com",
+    "detail": "no CAA record"
+   },
+   "why": "CAA limits which certificate authorities may issue certificates for you.",
+   "fix": "Optional: add CAA records for the CA(s) you use, e.g. `0 issue \"letsencrypt.org\"`.",
+   "id": "caa",
+   "label": "CAA record",
+   "detail": "no CAA record"
+  },
+  {
+   "category": "dns",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "dns:blog.ted.com",
+    "detail": "not DNSSEC-signed"
+   },
+   "why": "DNSSEC protects against forged DNS answers.",
+   "fix": "Optional: enable DNSSEC at your DNS provider (one click on Cloudflare) and add the DS record at the registrar.",
+   "id": "dnssec",
+   "label": "DNSSEC",
+   "detail": "not DNSSEC-signed"
+  }
+ ]
+}

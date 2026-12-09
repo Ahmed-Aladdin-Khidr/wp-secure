@@ -113,3 +113,16 @@ add_filter( 'wp_robots', function ( $r ) {
 	}
 	return $r;
 } );
+
+// Hero chips under the scanner page subline.
+add_filter( 'render_block_core/post-excerpt', function ( $html ) {
+	if ( ! is_page( 'scanner' ) ) {
+		return $html;
+	}
+	$u = esc_url( get_theme_file_uri( 'assets/icons.svg' ) );
+	$c = '';
+	foreach ( array( 'HTTPS' => 'shield', 'Headers' => 'key', 'Versions' => 'lamp', 'Exposed files' => 'scan', 'XML-RPC' => 'lantern', 'Users' => 'crescent', 'Login' => 'key' ) as $l => $i ) {
+		$c .= '<span><svg aria-hidden="true"><use href="' . $u . '#' . $i . '"/></svg>' . esc_html( $l ) . '</span>';
+	}
+	return $html . '<div class="wps-chips">' . $c . '</div>';
+} );

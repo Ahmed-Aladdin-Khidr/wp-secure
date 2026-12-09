@@ -9,10 +9,16 @@
     });
   }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // sparkle burst on any form submit
+  if (!reduce) document.addEventListener('submit', function (e) {
+    var b = e.target.querySelector('[type=submit],button'); if (!b) return; var r = b.getBoundingClientRect();
+    for (var i = 0; i < 12; i++) { var s = document.createElement('i'); s.className = 'wps-spark'; var a = Math.random() * 6.28, d = 20 + Math.random() * 40;
+      s.style.left = r.left + r.width / 2 + 'px'; s.style.top = r.top + r.height / 2 + 'px'; s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px'); document.body.appendChild(s); setTimeout(s.remove.bind(s), 700); }
+  }, true);
   if (reduce) return;
   var fine = window.matchMedia('(pointer: fine)').matches;
   // 3D carpet tilt (rAF, pointer events, fine pointers only)
-  if (fine) document.querySelectorAll('.wps-plans>.wps-card').forEach(function (c) {
+  if (fine) document.querySelectorAll('.wps-plans>.wps-card,.wp-block-post-template .wps-card').forEach(function (c) {
     var raf = 0, ev = null;
     function apply() { raf = 0; var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
       c.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 16).toFixed(2) + 'deg');

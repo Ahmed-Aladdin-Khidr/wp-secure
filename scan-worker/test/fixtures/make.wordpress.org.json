@@ -1,0 +1,689 @@
+{
+ "site": "https://make.wordpress.org",
+ "scanned_at": "2026-12-08T23:57:40.003Z",
+ "engine": "aladdin-secure/0.3",
+ "requests": 32,
+ "request_budget": 40,
+ "isWp": true,
+ "plugins": [
+  {
+   "slug": "wporg-glossary",
+   "ver": "1.3.2",
+   "info": {
+    "version": "1.2",
+    "last_updated": "2026-11-17 8:00pm GMT",
+    "closed": false
+   }
+  },
+  {
+   "slug": "gutenberg",
+   "ver": "24.5.0",
+   "readmeVer": "24.5.0",
+   "info": {
+    "version": "24.5.0",
+    "last_updated": "2026-11-25 7:24pm GMT",
+    "closed": false
+   }
+  },
+  {
+   "slug": "handbook",
+   "ver": "20200121",
+   "readmeVer": null,
+   "info": {
+    "error": "Plugin not found.",
+    "closed": false
+   }
+  }
+ ],
+ "themes": [
+  {
+   "slug": "wporg-make-2024"
+  },
+  {
+   "slug": "wporg-parent-2021"
+  }
+ ],
+ "latest": "7.2",
+ "score": 59,
+ "grade": "E",
+ "categories": {
+  "https": {
+   "pass": 2,
+   "warn": 0,
+   "fail": 1,
+   "info": 0,
+   "unknown": 1
+  },
+  "headers": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 4,
+   "info": 1,
+   "unknown": 1
+  },
+  "leaks": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 1,
+   "unknown": 0
+  },
+  "core": {
+   "pass": 0,
+   "warn": 1,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "plugins": {
+   "pass": 0,
+   "warn": 0,
+   "fail": 0,
+   "info": 3,
+   "unknown": 1
+  },
+  "files": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "users": {
+   "pass": 2,
+   "warn": 0,
+   "fail": 1,
+   "info": 1,
+   "unknown": 0
+  },
+  "login": {
+   "pass": 1,
+   "warn": 0,
+   "fail": 1,
+   "info": 0,
+   "unknown": 0
+  },
+  "reputation": {
+   "pass": 2,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 1
+  },
+  "dns": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 2,
+   "unknown": 0
+  }
+ },
+ "top5": [
+  {
+   "id": "xmlrpc",
+   "label": "XML-RPC (xmlrpc.php)",
+   "severity": "high",
+   "fix": "Disable it unless Jetpack/the mobile app needs it: `add_filter('xmlrpc_enabled','__return_false');` and block /xmlrpc.php at the server."
+  },
+  {
+   "id": "rest_users",
+   "label": "REST API user list",
+   "severity": "medium",
+   "fix": "Hide the endpoint for visitors: `add_filter('rest_endpoints', fn($e) => is_user_logged_in() ? $e : array_diff_key($e, array_flip(['/wp/v2/users','/wp/v2/users/(?P<id>[\\d]+)'])));`"
+  },
+  {
+   "id": "hsts",
+   "label": "HSTS",
+   "severity": "low",
+   "fix": "Send `Strict-Transport-Security: max-age=31536000; includeSubDomains` (add preload once every subdomain is HTTPS)."
+  },
+  {
+   "id": "csp",
+   "label": "Content-Security-Policy",
+   "severity": "low",
+   "fix": "Start with `Content-Security-Policy-Report-Only` listing your script/style origins, then enforce. Avoid unsafe-inline where you can."
+  },
+  {
+   "id": "xcto",
+   "label": "X-Content-Type-Options",
+   "severity": "low",
+   "fix": "Send `X-Content-Type-Options: nosniff`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules."
+  }
+ ],
+ "checks": [
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "http://make.wordpress.org/",
+    "detail": "301 → https://make.wordpress.org/"
+   },
+   "why": "",
+   "fix": "",
+   "id": "https_redirect",
+   "label": "HTTP to HTTPS redirect",
+   "detail": "301 → https://make.wordpress.org/"
+  },
+  {
+   "category": "https",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "no Strict-Transport-Security header"
+   },
+   "why": "Without HSTS a first visit can be downgraded to HTTP by an attacker on the network.",
+   "fix": "Send `Strict-Transport-Security: max-age=31536000; includeSubDomains` (add preload once every subdomain is HTTPS).",
+   "id": "hsts",
+   "label": "HSTS",
+   "detail": "no Strict-Transport-Security header"
+  },
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "no http:// resources"
+   },
+   "why": "Insecure resources on an HTTPS page can be tampered with and trigger browser warnings.",
+   "fix": "Replace http:// asset URLs with https:// (Better Search Replace on the database, then clear caches).",
+   "id": "mixed",
+   "label": "Mixed content on the home page",
+   "detail": "no http:// resources"
+  },
+  {
+   "category": "https",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "cert",
+   "label": "Certificate expiry",
+   "detail": "Could not check: Certificate Transparency lookup (crt.sh) did not answer"
+  },
+  {
+   "category": "headers",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "header not set"
+   },
+   "why": "CSP limits what scripts can run, which blunts cross-site scripting.",
+   "fix": "Start with `Content-Security-Policy-Report-Only` listing your script/style origins, then enforce. Avoid unsafe-inline where you can.",
+   "id": "csp",
+   "label": "Content-Security-Policy",
+   "detail": "header not set"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "SAMEORIGIN"
+   },
+   "why": "Other sites could frame your pages and trick users into clicks.",
+   "fix": "Send `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors 'self'`).",
+   "id": "xfo",
+   "label": "Clickjacking protection",
+   "detail": "SAMEORIGIN"
+  },
+  {
+   "category": "headers",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "header not set"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `X-Content-Type-Options: nosniff`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "xcto",
+   "label": "X-Content-Type-Options",
+   "detail": "header not set"
+  },
+  {
+   "category": "headers",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "header not set"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `Referrer-Policy: strict-origin-when-cross-origin`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "refpol",
+   "label": "Referrer-Policy",
+   "detail": "header not set"
+  },
+  {
+   "category": "headers",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "header not set"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `Permissions-Policy: camera=(), microphone=(), geolocation=()`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "permpol",
+   "label": "Permissions-Policy",
+   "detail": "header not set"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "Server: nginx"
+   },
+   "why": "Exact versions help attackers pick known exploits.",
+   "fix": "Set `expose_php = Off` in php.ini and `ServerTokens Prod` (Apache) or `server_tokens off` (nginx).",
+   "id": "server_leak",
+   "label": "Server / X-Powered-By version leak",
+   "detail": "Server: nginx"
+  },
+  {
+   "category": "headers",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "php_eol",
+   "label": "PHP version",
+   "detail": "Could not check: PHP version is not exposed in headers (good)"
+  },
+  {
+   "category": "headers",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "no WAF/CDN signature seen"
+   },
+   "why": "A firewall/CDN in front absorbs attacks and bad bots.",
+   "fix": "Consider Cloudflare (free) or a security plugin firewall.",
+   "id": "waf",
+   "label": "WAF / CDN",
+   "detail": "no WAF/CDN signature seen"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "no cookies set on the home page"
+   },
+   "why": "Cookies without Secure/HttpOnly/SameSite are easier to steal or misuse.",
+   "fix": "Set Secure, HttpOnly and SameSite=Lax on cookies (session.cookie_* in php.ini, or the plugin that sets them).",
+   "id": "cookies",
+   "label": "Cookie flags",
+   "detail": "no cookies set on the home page"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/readme.html",
+    "detail": "HTTP 404"
+   },
+   "why": "",
+   "fix": "",
+   "id": "readme",
+   "label": "readme.html present",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/license.txt",
+    "detail": "HTTP 404"
+   },
+   "why": "Confirms WordPress; low risk on its own.",
+   "fix": "Remove license.txt after updates if you want less fingerprinting.",
+   "id": "license",
+   "label": "license.txt present",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "core",
+   "status": "warn",
+   "severity": "low",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "generator meta tag: 7.3; ?ver= on wp-includes assets: 3.7.1. Latest: 7.2"
+   },
+   "why": "Your version is visible to anyone, which helps attackers target you when a new hole appears.",
+   "fix": "Hide it: `remove_action('wp_head','wp_generator');` and `add_filter('the_generator','__return_empty_string');`, strip `?ver=` from core assets, delete readme.html.",
+   "id": "core_version",
+   "label": "WordPress core version",
+   "detail": "generator meta tag: 7.3; ?ver= on wp-includes assets: 3.7.1. Latest: 7.2"
+  },
+  {
+   "category": "plugins",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-content/plugins/wporg-glossary/readme.txt",
+    "detail": "readme.txt readable"
+   },
+   "why": "readme.txt reveals the plugin version.",
+   "fix": "Block readme.txt in plugin folders at the server if you want less fingerprinting.",
+   "id": "plugin_readme_wporg-glossary",
+   "label": "Plugin readme exposed: wporg-glossary",
+   "detail": "readme.txt readable"
+  },
+  {
+   "category": "plugins",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-content/plugins/gutenberg/readme.txt",
+    "detail": "Stable tag: 24.5.0"
+   },
+   "why": "readme.txt reveals the plugin version.",
+   "fix": "Block readme.txt in plugin folders at the server if you want less fingerprinting.",
+   "id": "plugin_readme_gutenberg",
+   "label": "Plugin readme exposed: gutenberg",
+   "detail": "Stable tag: 24.5.0"
+  },
+  {
+   "category": "plugins",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "plugin_vulndb",
+   "label": "Plugin vulnerability lookup",
+   "detail": "Could not check: no vulnerability database key is configured, so plugins were checked for updates and abandonment only"
+  },
+  {
+   "category": "plugins",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "wporg-glossary 1.3.2, gutenberg 24.5.0, handbook 20200121, theme: wporg-make-2024, theme: wporg-parent-2021"
+   },
+   "why": "Only plugins that load assets on the home page are visible from outside.",
+   "fix": "",
+   "id": "plugins_seen",
+   "label": "Plugins and themes seen",
+   "detail": "wporg-glossary 1.3.2, gutenberg 24.5.0, handbook 20200121, theme: wporg-make-2024, theme: wporg-parent-2021"
+  },
+  {
+   "category": "files",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "15 common paths checked, none exposed"
+   },
+   "why": "",
+   "fix": "",
+   "id": "files",
+   "label": "Exposed backups, configs and tools",
+   "detail": "15 common paths checked, none exposed"
+  },
+  {
+   "category": "files",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-content/uploads/",
+    "detail": "HTTP 404"
+   },
+   "why": "Anyone can browse every file in the folder.",
+   "fix": "Add `Options -Indexes` to .htaccess (Apache) or `autoindex off;` (nginx), or drop an empty index.php in the folder.",
+   "id": "listing_uploads",
+   "label": "Directory listing (/wp-content/uploads/)",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "files",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-content/plugins/",
+    "detail": "HTTP 403"
+   },
+   "why": "Anyone can browse every file in the folder.",
+   "fix": "Add `Options -Indexes` to .htaccess (Apache) or `autoindex off;` (nginx), or drop an empty index.php in the folder.",
+   "id": "listing_plugins",
+   "label": "Directory listing (/wp-content/plugins/)",
+   "detail": "HTTP 403"
+  },
+  {
+   "category": "users",
+   "status": "fail",
+   "severity": "medium",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-json/wp/v2/users",
+    "detail": "10 users: adamsilverstein, amykamala, nacin, angelasjin, mxbclang"
+   },
+   "why": "Usernames are half of a login; attackers use them for password guessing.",
+   "fix": "Hide the endpoint for visitors: `add_filter('rest_endpoints', fn($e) => is_user_logged_in() ? $e : array_diff_key($e, array_flip(['/wp/v2/users','/wp/v2/users/(?P<id>[\\d]+)'])));`",
+   "id": "rest_users",
+   "label": "REST API user list",
+   "detail": "10 users: adamsilverstein, amykamala, nacin, angelasjin, mxbclang"
+  },
+  {
+   "category": "users",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/?author=1",
+    "detail": "HTTP 404"
+   },
+   "why": "Reveals a real username.",
+   "fix": "Redirect `?author=` for visitors in `template_redirect`, or block it at the firewall.",
+   "id": "author_enum",
+   "label": "?author= enumeration",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "users",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmake.wordpress.org%2F",
+    "detail": "author_name: Andrew Nacin"
+   },
+   "why": "Shows the display name of the author (low risk if it differs from the login).",
+   "fix": "Make display names different from login names (Users → Profile → Display name).",
+   "id": "oembed_author",
+   "label": "oEmbed author name",
+   "detail": "author_name: Andrew Nacin"
+  },
+  {
+   "category": "users",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-sitemap-users-1.xml",
+    "detail": "HTTP 404"
+   },
+   "why": "The core sitemap lists author slugs (often the login).",
+   "fix": "`add_filter('wp_sitemaps_add_provider', fn($p,$n) => 'users' === $n ? false : $p, 10, 2);`",
+   "id": "sitemap_users",
+   "label": "Users in the XML sitemap",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "login",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-login.php",
+    "detail": "HTTP 302"
+   },
+   "why": "A public login form with no limits invites password guessing.",
+   "fix": "Add login rate limiting and 2FA (e.g. Limit Login Attempts Reloaded + Two-Factor), or put the login behind Cloudflare Turnstile. This is a signature check only; nothing was tested.",
+   "id": "login",
+   "label": "Login page (/wp-login.php)",
+   "detail": "HTTP 302"
+  },
+  {
+   "category": "login",
+   "status": "fail",
+   "severity": "high",
+   "evidence": {
+    "url": "https://make.wordpress.org/xmlrpc.php",
+    "detail": "enabled, system.multicall available (system.listMethods)"
+   },
+   "why": "system.multicall lets attackers try hundreds of passwords in one request; pingbacks can be abused for DDoS.",
+   "fix": "Disable it unless Jetpack/the mobile app needs it: `add_filter('xmlrpc_enabled','__return_false');` and block /xmlrpc.php at the server.",
+   "id": "xmlrpc",
+   "label": "XML-RPC (xmlrpc.php)",
+   "detail": "enabled, system.multicall available (system.listMethods)"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "no PHP notices in the HTML"
+   },
+   "why": "Error messages leak file paths and code details.",
+   "fix": "In wp-config.php: `define('WP_DEBUG_DISPLAY', false);` and `@ini_set('display_errors', 0);`",
+   "id": "debug_display",
+   "label": "PHP errors shown in pages",
+   "detail": "no PHP notices in the HTML"
+  },
+  {
+   "category": "leaks",
+   "status": "info",
+   "severity": "low",
+   "evidence": {
+    "url": "https://make.wordpress.org/wp-json/",
+    "detail": "0 namespaces"
+   },
+   "why": "Namespaces reveal installed plugins, including backup/file tools that are frequent targets.",
+   "fix": "Keep those plugins updated; remove backup/file-manager plugins when not in use.",
+   "id": "rest_index",
+   "label": "REST API namespaces",
+   "detail": "0 namespaces"
+  },
+  {
+   "category": "reputation",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "no known miner/malicious script hosts"
+   },
+   "why": "Crypto-miner scripts usually mean the site is compromised.",
+   "fix": "Treat the site as hacked: restore a clean backup, update everything, change all passwords and keys.",
+   "id": "bad_scripts",
+   "label": "Suspicious external scripts",
+   "detail": "no known miner/malicious script hosts"
+  },
+  {
+   "category": "reputation",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://make.wordpress.org/",
+    "detail": "none found"
+   },
+   "why": "Hidden pharma/casino links are a classic SEO-spam infection.",
+   "fix": "Find the injected code (theme files, options table, widgets), clean it, then update and rotate passwords.",
+   "id": "spam_links",
+   "label": "Hidden spam links",
+   "detail": "none found"
+  },
+  {
+   "category": "reputation",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "safe_browsing",
+   "label": "Google Safe Browsing",
+   "detail": "Could not check: no Safe Browsing API key configured"
+  },
+  {
+   "category": "dns",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "dns:wordpress.org",
+    "detail": "v=spf1 ip4:66.6.42.0/24 ip4:66.155.40.0/24 include:helpscoutemail.com -all"
+   },
+   "why": "Without SPF anyone can send mail that looks like it comes from your domain.",
+   "fix": "Publish one TXT record like `v=spf1 include:<your mail provider> -all`.",
+   "id": "spf",
+   "label": "SPF",
+   "detail": "v=spf1 ip4:66.6.42.0/24 ip4:66.155.40.0/24 include:helpscoutemail.com -all"
+  },
+  {
+   "category": "dns",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "dns:_dmarc.wordpress.org",
+    "detail": "v=DMARC1; p=reject; rua=mailto:dmarc-reports@automattic.com;"
+   },
+   "why": "DMARC tells mail servers to reject spoofed mail from your domain.",
+   "fix": "Add `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:you@domain` and move to p=reject when reports are clean.",
+   "id": "dmarc",
+   "label": "DMARC",
+   "detail": "v=DMARC1; p=reject; rua=mailto:dmarc-reports@automattic.com;"
+  },
+  {
+   "category": "dns",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "dns:wordpress.org",
+    "detail": "no key at common selectors (google, default, selector1, k1, mail); a custom selector may still exist"
+   },
+   "why": "DKIM signs your mail so it is not treated as spoofed.",
+   "fix": "Enable DKIM in your mail provider and publish its TXT record.",
+   "id": "dkim",
+   "label": "DKIM (common selectors)",
+   "detail": "no key at common selectors (google, default, selector1, k1, mail); a custom selector may still exist"
+  },
+  {
+   "category": "dns",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "dns:wordpress.org",
+    "detail": "0 iodef \"mailto:caa@wordpress.org\"; 0 issue \"letsencrypt.org;validationmethods=dns-01;accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/53691143\""
+   },
+   "why": "CAA limits which certificate authorities may issue certificates for you.",
+   "fix": "Optional: add CAA records for the CA(s) you use, e.g. `0 issue \"letsencrypt.org\"`.",
+   "id": "caa",
+   "label": "CAA record",
+   "detail": "0 iodef \"mailto:caa@wordpress.org\"; 0 issue \"letsencrypt.org;validationmethods=dns-01;accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/53691143\""
+  },
+  {
+   "category": "dns",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "dns:make.wordpress.org",
+    "detail": "not DNSSEC-signed"
+   },
+   "why": "DNSSEC protects against forged DNS answers.",
+   "fix": "Optional: enable DNSSEC at your DNS provider (one click on Cloudflare) and add the DS record at the registrar.",
+   "id": "dnssec",
+   "label": "DNSSEC",
+   "detail": "not DNSSEC-signed"
+  }
+ ]
+}

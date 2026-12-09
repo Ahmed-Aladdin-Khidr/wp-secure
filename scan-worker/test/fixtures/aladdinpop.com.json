@@ -1,0 +1,539 @@
+{
+ "site": "https://aladdinpop.com",
+ "scanned_at": "2026-12-08T23:57:51.821Z",
+ "engine": "aladdin-secure/0.3",
+ "requests": 29,
+ "request_budget": 40,
+ "isWp": true,
+ "plugins": [],
+ "themes": [],
+ "latest": "7.2",
+ "score": 94,
+ "grade": "A",
+ "categories": {
+  "https": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 1
+  },
+  "headers": {
+   "pass": 7,
+   "warn": 0,
+   "fail": 1,
+   "info": 0,
+   "unknown": 1
+  },
+  "leaks": {
+   "pass": 3,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "core": {
+   "pass": 1,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 0
+  },
+  "plugins": {
+   "pass": 0,
+   "warn": 0,
+   "fail": 0,
+   "info": 1,
+   "unknown": 0
+  },
+  "files": {
+   "pass": 0,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 3
+  },
+  "users": {
+   "pass": 1,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 1
+  },
+  "login": {
+   "pass": 1,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 1
+  },
+  "reputation": {
+   "pass": 2,
+   "warn": 0,
+   "fail": 0,
+   "info": 0,
+   "unknown": 1
+  },
+  "dns": {
+   "pass": 1,
+   "warn": 0,
+   "fail": 1,
+   "info": 3,
+   "unknown": 0
+  }
+ },
+ "top5": [
+  {
+   "id": "csp",
+   "label": "Content-Security-Policy",
+   "severity": "low",
+   "fix": "Start with `Content-Security-Policy-Report-Only` listing your script/style origins, then enforce. Avoid unsafe-inline where you can."
+  },
+  {
+   "id": "spf",
+   "label": "SPF",
+   "severity": "low",
+   "fix": "Publish one TXT record like `v=spf1 include:<your mail provider> -all`."
+  }
+ ],
+ "checks": [
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "http://aladdinpop.com/",
+    "detail": "301 → https://aladdinpop.com/"
+   },
+   "why": "",
+   "fix": "",
+   "id": "https_redirect",
+   "label": "HTTP to HTTPS redirect",
+   "detail": "301 → https://aladdinpop.com/"
+  },
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "max-age=31536000; includeSubDomains"
+   },
+   "why": "Short max-age leaves a downgrade window.",
+   "fix": "Use max-age of at least 15552000 (180 days), ideally 31536000, with includeSubDomains.",
+   "id": "hsts",
+   "label": "HSTS",
+   "detail": "max-age=31536000; includeSubDomains"
+  },
+  {
+   "category": "https",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "no http:// resources"
+   },
+   "why": "Insecure resources on an HTTPS page can be tampered with and trigger browser warnings.",
+   "fix": "Replace http:// asset URLs with https:// (Better Search Replace on the database, then clear caches).",
+   "id": "mixed",
+   "label": "Mixed content on the home page",
+   "detail": "no http:// resources"
+  },
+  {
+   "category": "https",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "cert",
+   "label": "Certificate expiry",
+   "detail": "Could not check: Certificate Transparency lookup (crt.sh) did not answer"
+  },
+  {
+   "category": "headers",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "header not set"
+   },
+   "why": "CSP limits what scripts can run, which blunts cross-site scripting.",
+   "fix": "Start with `Content-Security-Policy-Report-Only` listing your script/style origins, then enforce. Avoid unsafe-inline where you can.",
+   "id": "csp",
+   "label": "Content-Security-Policy",
+   "detail": "header not set"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "DENY"
+   },
+   "why": "Other sites could frame your pages and trick users into clicks.",
+   "fix": "Send `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors 'self'`).",
+   "id": "xfo",
+   "label": "Clickjacking protection",
+   "detail": "DENY"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "nosniff"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `X-Content-Type-Options: nosniff`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "xcto",
+   "label": "X-Content-Type-Options",
+   "detail": "nosniff"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "strict-origin-when-cross-origin"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `Referrer-Policy: strict-origin-when-cross-origin`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "refpol",
+   "label": "Referrer-Policy",
+   "detail": "strict-origin-when-cross-origin"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+   },
+   "why": "A cheap browser-level hardening header.",
+   "fix": "Send `Permissions-Policy: camera=(), microphone=(), geolocation=()`. In WordPress: a small mu-plugin on the `send_headers` hook, or Cloudflare Transform Rules.",
+   "id": "permpol",
+   "label": "Permissions-Policy",
+   "detail": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "Server: cloudflare"
+   },
+   "why": "Exact versions help attackers pick known exploits.",
+   "fix": "Set `expose_php = Off` in php.ini and `ServerTokens Prod` (Apache) or `server_tokens off` (nginx).",
+   "id": "server_leak",
+   "label": "Server / X-Powered-By version leak",
+   "detail": "Server: cloudflare"
+  },
+  {
+   "category": "headers",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "php_eol",
+   "label": "PHP version",
+   "detail": "Could not check: PHP version is not exposed in headers (good)"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "Cloudflare"
+   },
+   "why": "A firewall/CDN in front absorbs attacks and bad bots.",
+   "fix": "",
+   "id": "waf",
+   "label": "WAF / CDN",
+   "detail": "Cloudflare"
+  },
+  {
+   "category": "headers",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "no cookies set on the home page"
+   },
+   "why": "Cookies without Secure/HttpOnly/SameSite are easier to steal or misuse.",
+   "fix": "Set Secure, HttpOnly and SameSite=Lax on cookies (session.cookie_* in php.ini, or the plugin that sets them).",
+   "id": "cookies",
+   "label": "Cookie flags",
+   "detail": "no cookies set on the home page"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/readme.html",
+    "detail": "HTTP 404"
+   },
+   "why": "",
+   "fix": "",
+   "id": "readme",
+   "label": "readme.html present",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/license.txt",
+    "detail": "HTTP 404"
+   },
+   "why": "Confirms WordPress; low risk on its own.",
+   "fix": "Remove license.txt after updates if you want less fingerprinting.",
+   "id": "license",
+   "label": "license.txt present",
+   "detail": "HTTP 404"
+  },
+  {
+   "category": "core",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "version not exposed in meta, feed, readme or assets"
+   },
+   "why": "",
+   "fix": "",
+   "id": "core_version",
+   "label": "WordPress core version",
+   "detail": "version not exposed in meta, feed, readme or assets"
+  },
+  {
+   "category": "plugins",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "none visible in the HTML"
+   },
+   "why": "Only plugins that load assets on the home page are visible from outside.",
+   "fix": "",
+   "id": "plugins_seen",
+   "label": "Plugins and themes seen",
+   "detail": "none visible in the HTML"
+  },
+  {
+   "category": "files",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "files",
+   "label": "Exposed backups, configs and tools",
+   "detail": "Could not check: the site answered with a bot check / challenge page"
+  },
+  {
+   "category": "files",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "listing_uploads",
+   "label": "Directory listing (/wp-content/uploads/)",
+   "detail": "Could not check: the site answered with a bot check / challenge page"
+  },
+  {
+   "category": "files",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "listing_plugins",
+   "label": "Directory listing (/wp-content/plugins/)",
+   "detail": "Could not check: the site answered with a bot check / challenge page"
+  },
+  {
+   "category": "users",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "rest_users",
+   "label": "REST API user list",
+   "detail": "Could not check: the site answered with a bot check / challenge page"
+  },
+  {
+   "category": "users",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/?author=1",
+    "detail": "HTTP 200"
+   },
+   "why": "Reveals a real username.",
+   "fix": "Redirect `?author=` for visitors in `template_redirect`, or block it at the firewall.",
+   "id": "author_enum",
+   "label": "?author= enumeration",
+   "detail": "HTTP 200"
+  },
+  {
+   "category": "login",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "login",
+   "label": "Login page",
+   "detail": "Could not check: the site answered with a bot check / challenge page"
+  },
+  {
+   "category": "login",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/xmlrpc.php",
+    "detail": "HTTP 405"
+   },
+   "why": "system.multicall lets attackers try hundreds of passwords in one request; pingbacks can be abused for DDoS.",
+   "fix": "Disable it unless Jetpack/the mobile app needs it: `add_filter('xmlrpc_enabled','__return_false');` and block /xmlrpc.php at the server.",
+   "id": "xmlrpc",
+   "label": "XML-RPC (xmlrpc.php)",
+   "detail": "HTTP 405"
+  },
+  {
+   "category": "leaks",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "no PHP notices in the HTML"
+   },
+   "why": "Error messages leak file paths and code details.",
+   "fix": "In wp-config.php: `define('WP_DEBUG_DISPLAY', false);` and `@ini_set('display_errors', 0);`",
+   "id": "debug_display",
+   "label": "PHP errors shown in pages",
+   "detail": "no PHP notices in the HTML"
+  },
+  {
+   "category": "reputation",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "no known miner/malicious script hosts"
+   },
+   "why": "Crypto-miner scripts usually mean the site is compromised.",
+   "fix": "Treat the site as hacked: restore a clean backup, update everything, change all passwords and keys.",
+   "id": "bad_scripts",
+   "label": "Suspicious external scripts",
+   "detail": "no known miner/malicious script hosts"
+  },
+  {
+   "category": "reputation",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "https://aladdinpop.com/",
+    "detail": "none found"
+   },
+   "why": "Hidden pharma/casino links are a classic SEO-spam infection.",
+   "fix": "Find the injected code (theme files, options table, widgets), clean it, then update and rotate passwords.",
+   "id": "spam_links",
+   "label": "Hidden spam links",
+   "detail": "none found"
+  },
+  {
+   "category": "reputation",
+   "status": "unknown",
+   "severity": "none",
+   "evidence": null,
+   "why": "",
+   "fix": "",
+   "id": "safe_browsing",
+   "label": "Google Safe Browsing",
+   "detail": "Could not check: no Safe Browsing API key configured"
+  },
+  {
+   "category": "dns",
+   "status": "fail",
+   "severity": "low",
+   "evidence": {
+    "url": "dns:aladdinpop.com",
+    "detail": "no SPF record"
+   },
+   "why": "Without SPF anyone can send mail that looks like it comes from your domain.",
+   "fix": "Publish one TXT record like `v=spf1 include:<your mail provider> -all`.",
+   "id": "spf",
+   "label": "SPF",
+   "detail": "no SPF record"
+  },
+  {
+   "category": "dns",
+   "status": "pass",
+   "severity": "none",
+   "evidence": {
+    "url": "dns:_dmarc.aladdinpop.com",
+    "detail": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+   },
+   "why": "DMARC tells mail servers to reject spoofed mail from your domain.",
+   "fix": "Add `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:you@domain` and move to p=reject when reports are clean.",
+   "id": "dmarc",
+   "label": "DMARC",
+   "detail": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+  },
+  {
+   "category": "dns",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "dns:aladdinpop.com",
+    "detail": "no key at common selectors (google, default, selector1, k1, mail); a custom selector may still exist"
+   },
+   "why": "DKIM signs your mail so it is not treated as spoofed.",
+   "fix": "Enable DKIM in your mail provider and publish its TXT record.",
+   "id": "dkim",
+   "label": "DKIM (common selectors)",
+   "detail": "no key at common selectors (google, default, selector1, k1, mail); a custom selector may still exist"
+  },
+  {
+   "category": "dns",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "dns:aladdinpop.com",
+    "detail": "no CAA record"
+   },
+   "why": "CAA limits which certificate authorities may issue certificates for you.",
+   "fix": "Optional: add CAA records for the CA(s) you use, e.g. `0 issue \"letsencrypt.org\"`.",
+   "id": "caa",
+   "label": "CAA record",
+   "detail": "no CAA record"
+  },
+  {
+   "category": "dns",
+   "status": "info",
+   "severity": "info",
+   "evidence": {
+    "url": "dns:aladdinpop.com",
+    "detail": "not DNSSEC-signed"
+   },
+   "why": "DNSSEC protects against forged DNS answers.",
+   "fix": "Optional: enable DNSSEC at your DNS provider (one click on Cloudflare) and add the DS record at the registrar.",
+   "id": "dnssec",
+   "label": "DNSSEC",
+   "detail": "not DNSSEC-signed"
+  }
+ ]
+}

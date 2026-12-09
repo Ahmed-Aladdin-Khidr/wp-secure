@@ -46,27 +46,33 @@
         var d = res.j, scroll = el('div', 'wps-scroll'); out.appendChild(scroll); var outer = out; out = scroll;
         if (typeof d.remaining === 'number') showLeft(d.remaining, window.WPS_USER);
         var head = el('div', 'wps-result-head');
-        if (d.score !== null) head.appendChild(gauge(d.score));
-        var hx = el('div'); hx.appendChild(el('h3', null, d.site)); hx.appendChild(el('p', null, d.score === null ? 'Could not check this site (see below).' : (d.score >= 80 ? 'Good public surface.' : d.score >= 50 ? 'Some easy wins to fix.' : 'Several open doors. Fix these first.')));
+        if (d.score !== null && d.score !== undefined) head.appendChild(gauge(d.score));
+        var hx = el('div'); if (d.grade) hx.appendChild(el('div', 'wps-grade wps-grade-' + d.grade, 'Grade ' + d.grade));
+        hx.appendChild(el('h3', null, d.site));
+        hx.appendChild(el('p', null, d.score === null ? 'Could not check this site (see below).' : (d.score >= 80 ? 'Good public surface.' : d.score >= 60 ? 'Some easy wins to fix.' : 'Several open doors. Fix these first.')));
+        if (d.requests) hx.appendChild(el('p', 'wps-sm', d.requests + ' requests to your site, ' + (d.scanned_at || '').slice(0, 16).replace('T', ' ') + ' UTC. Passive checks only.'));
         head.appendChild(hx); out.appendChild(head);
-        var ul = el('ul', 'wps-list'), fixes = [];
+        if (d.categories) { var cg = el('div', 'wps-cats'); Object.keys(d.categories).forEach(function (k) { var v = d.categories[k], b = el('span', 'wps-cat'); b.appendChild(el('strong', null, k)); b.appendChild(document.createTextNode(' ' + (v.fail || 0) + ' fail · ' + (v.warn || 0) + ' warn · ' + (v.pass || 0) + ' pass' + (v.unknown ? ' · ' + v.unknown + ' n/a' : ''))); cg.appendChild(b); }); out.appendChild(cg); }
+        if (d.top5 && d.top5.length) { out.appendChild(el('h3', null, 'Top ' + d.top5.length + ' fixes')); var t5 = el('ol', 'wps-fixes'); d.top5.forEach(function (c) { var li = el('li'); li.appendChild(el('span', 'wps-badge wps-sev-' + c.severity, c.severity)); li.appendChild(el('strong', null, ' ' + c.label + ': ')); li.appendChild(el('code', null, c.fix)); t5.appendChild(li); }); out.appendChild(t5); }
+        out.appendChild(el('h3', null, 'All findings'));
+        var ul = el('ul', 'wps-list'), fixes = [], SEV = { critical: 'ruby', high: 'ruby', medium: 'amber', low: 'amber', info: 'sapphire', none: 'emerald' };
         d.checks.forEach(function (c) {
-          var li = el('li', 'wps-' + c.status);
-          li.appendChild(el('strong', null, c.label + ' '));
-          var lab = c.status === 'unknown' ? 'COULD NOT CHECK' : c.status.toUpperCase() + (c.severity && c.severity !== 'none' ? ' · ' + c.severity : '');
-          li.appendChild(el('span', 'wps-badge wps-sev-' + c.severity, lab));
-          li.appendChild(el('p', null, c.detail));
-          ul.appendChild(li);
+          var li = el('li', 'wps-' + c.status), dt = el('details'), sm = el('summary');
+          sm.appendChild(el('strong', null, c.label + ' '));
+          var lab = c.status === 'unknown' ? 'Could not check' : c.status === 'pass' ? 'Pass' : c.status === 'info' ? 'Info' : c.severity;
+          sm.appendChild(el('span', 'wps-badge wps-sev-' + (c.status === 'pass' ? 'pass' : c.status === 'unknown' ? 'unknown' : c.severity), lab));
+          sm.appendChild(el('p', null, c.detail)); dt.appendChild(sm);
+          if (c.evidence && c.evidence.url) { var e = el('p', 'wps-evi'); e.appendChild(el('b', null, 'Evidence: ')); e.appendChild(el('code', null, c.evidence.url)); e.appendChild(document.createTextNode(' ' + (c.evidence.detail || ''))); dt.appendChild(e); }
+          if (c.why) { var w = el('p'); w.appendChild(el('b', null, 'Why it matters: ')); w.appendChild(document.createTextNode(c.why)); dt.appendChild(w); }
+          if (c.fix) { var fx = el('p'); fx.appendChild(el('b', null, 'How to fix: ')); fx.appendChild(el('code', null, c.fix)); dt.appendChild(fx); }
+          li.appendChild(dt); ul.appendChild(li);
           if (c.status === 'fail' || c.status === 'warn') fixes.push(c);
         });
         out.appendChild(ul);
-        if (fixes.length) {
-          out.appendChild(el('h3', null, 'Your fix list'));
-          var rank = { critical: 0, high: 1, medium: 2, low: 3 }; fixes.sort(function (a, b) { return rank[a.severity] - rank[b.severity]; });
-          var ol = el('ol', 'wps-fixes');
-          fixes.forEach(function (c) { var li = el('li'); li.appendChild(el('strong', null, '[' + c.severity + '] ' + c.label + ': ')); li.appendChild(document.createTextNode(c.fix)); ol.appendChild(li); });
-          out.appendChild(ol);
-        }
+        var tools = el('div', 'wps-report-tools'); var pr = el('button', 'wps-btn', 'Download PDF / print'); pr.type = 'button';
+        pr.addEventListener('click', function () { document.body.classList.add('wps-printing'); out.querySelectorAll('details').forEach(function (x) { x.open = true; }); window.print(); setTimeout(function () { document.body.classList.remove('wps-printing'); }, 500); });
+        tools.appendChild(pr); if (d.emailed) tools.appendChild(el('span', 'wps-sm', d.emailed === 'sent' ? 'A copy was emailed to you.' : 'Email copy not sent (' + d.emailed + ').'));
+        out.appendChild(tools);
         var cta = el('div', 'wps-cta');
         cta.appendChild(el('p', null, fixes.length ? 'Want these fixed for you, plus the checks a public scan cannot see?' : 'Clean public surface. The deeper risks (plugins, users, backups) need an inside audit.'));
         var a = el('a', 'wps-btn', 'See audit and care plans'); a.href = WPS.cta; cta.appendChild(a);

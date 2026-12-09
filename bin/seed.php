@@ -1,8 +1,10 @@
 <?php
 // Seeds pages, posts, plans and menu. Run: wp eval-file /seed/seed.php
 function wps_page( $slug, $title, $content ) {
+	$ex = array( 'services' => 'Audit, hardening and monthly care: three ways to get your site safe and keep it that way.', 'pricing' => 'Starting prices. You get a fixed quote before any work starts.', 'scanner' => 'Nine passive checks on what anyone can see from outside, with a severity and a fix for each finding.', 'about' => 'A WordPress security service built by Ahmed Aladdin.', 'contact' => 'Tell me about your site. I reply within one business day.', 'privacy' => 'What we store, why, and how to have it deleted.', 'account' => 'Save your scans and get alerts when your score drops.', 'methodology' => 'Every check, how it works and where its limits are.', 'blog' => 'Practical WordPress security guides.' );
+	add_post_type_support( 'page', 'excerpt' );
 	$p = get_page_by_path( $slug );
-	$a = array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $title, 'post_content' => $content );
+	$a = array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $title, 'post_content' => $content, 'post_excerpt' => $ex[ $slug ] ?? '' );
 	if ( $p ) { $a['ID'] = $p->ID; return wp_update_post( $a ); }
 	return wp_insert_post( $a );
 }
@@ -68,14 +70,14 @@ wps_page( 'services', 'Services',
 	. wps_btn( 'Compare plans', '/pricing/' )
 );
 wps_page( 'pricing', 'Pricing', wps_p( 'Starting prices. The final quote depends on site size and plugins; you get it before any work starts.' ) . "<!-- wp:shortcode -->[wps_plans]<!-- /wp:shortcode -->\n" . wps_h( 'Questions' ) . "<!-- wp:shortcode -->[wps_faq]<!-- /wp:shortcode -->\n" );
-wps_page( 'scanner', 'Free WordPress security scanner', wps_p( 'Enter a site you own or are authorised to test. We check only public signals: HTTPS, security headers, exposed versions and files, XML-RPC, user enumeration, directory listing and the login page.' ) . "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n" );
+wps_page( 'scanner', 'Free WordPress security scanner', "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n" . wps_p( 'Curious how it works? Read the <a href="/methodology/">methodology</a>.' ) );
 wps_page( 'about', 'About',
 	wps_p( 'Aladdin Secure is a WordPress security service built by <strong>Ahmed Aladdin</strong>, a WordPress developer. It offers audits, hardening and monthly care for business sites that cannot afford a breach or a week offline.' )
 	. wps_p( 'Security advice should be specific and checkable. That is why the scanner is free and its code is public: you can see exactly what it looks at.' )
 	. wps_h( 'Built by Ahmed Aladdin' ) . wps_p( 'I build and harden WordPress sites: custom themes and plugins, performance and security. This site itself is a custom block theme, a scanner plugin I wrote and ACF-powered plans.' )
 	. wps_p( '<a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">Portfolio: aladdinpop.com</a> · <a href="https://github.com/Ahmed-Aladdin-Khidr/wp-secure">Source on GitHub</a>' )
 );
-wps_page( 'contact', 'Contact', wps_p( 'Tell us about your site. We reply within one business day.' ) . "<!-- wp:shortcode -->[wps_contact]<!-- /wp:shortcode -->\n" );
+wps_page( 'contact', 'Summon help', "<!-- wp:shortcode -->[wps_contact]<!-- /wp:shortcode -->\n" );
 wps_page( 'privacy', 'Privacy',
 	wps_h( 'What the scanner stores' ) . wps_p( 'When you run a scan we store: the site address you entered, the date, the findings and score, a one-way hash of your IP address (used only for rate limiting and abuse prevention, not reversible to your IP), and your email address only if you choose to give it.' )
 	. wps_h( 'Why' ) . wps_p( 'To show you the result, stop abuse, improve the scanner, and, if you gave an email, to send the report and contact you about fixing the issues. We never sell or share this data.' )
@@ -86,6 +88,31 @@ wps_page( 'privacy', 'Privacy',
 	. wps_h( 'Analytics' ) . wps_p( 'We use Google Analytics 4 through Google Tag Manager to see which pages are visited, from where (country, city, device, referring site, landing page) and which actions are taken. Ad storage and ad personalisation are off.' ) . wps_p( 'Accounts, scans, contact form submissions and tracked links are logged with analytics: when you are logged in we send a pseudonymous account id (never your email), and scan, contact and account records in our admin store your Google Analytics client id so your visits can be linked to that record. Links we send you personally may carry a contact code (utm_content) so we know the link was opened. We never sell this data, never use fingerprinting and never buy third-party data to identify visitors. Block cookies or use a tracker blocker to opt out, or email us to have your records deleted.' )
 );
 wps_page( 'account', 'Your account', "<!-- wp:shortcode -->[wps_signup]<!-- /wp:shortcode -->\n" . wps_p( 'Already have one? <a href="/wp-login.php">Log in</a>.' ) );
+
+$m_rows = array(
+	array( 'HTTPS / TLS', 'HTTP→HTTPS redirect; HSTS (max-age, includeSubDomains, preload); mixed content on the home page; certificate expiry from Certificate Transparency logs (crt.sh).', 'Certificate expiry comes from public CT logs, not from a live TLS handshake, and shows "could not check" when crt.sh is down.' ),
+	array( 'Security headers', 'Content-Security-Policy (present, unsafe-inline/eval), X-Frame-Options or frame-ancestors, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, Server/X-Powered-By version leaks and PHP end-of-life.', 'Only the home page response is read.' ),
+	array( 'Cookies', 'Secure, HttpOnly and SameSite flags on cookies set by the home page.', 'Cookies set later (after login, on other pages) are not seen.' ),
+	array( 'WordPress core', 'Version from the generator tag, RSS feed, readme.html and ?ver= on wp-includes assets, compared with the latest release from api.wordpress.org.', 'A hidden version is reported as good; we cannot see versions that are not exposed.' ),
+	array( 'Plugins and themes', 'Plugins/themes referenced in the home page HTML, versions from ?ver= and readme.txt "Stable tag", compared with wordpress.org (outdated, closed, not updated for 2+ years). Known-vulnerability lookup runs only when a WPScan key is configured.', 'Plugins that load nothing on the home page are invisible from outside. Premium plugins are not on wordpress.org.' ),
+	array( 'Exposed files', 'wp-config backups (.bak/.old/.save/~), .env, .git/HEAD, .svn, wp-content/debug.log, error_log, phpinfo.php, backup.zip/backup.sql, installer.php, searchreplacedb2.php, adminer.php; directory listing in uploads and plugins. Only the first 4 KB of each file is read; passwords are masked in the evidence.', 'Only common names are tried; a backup named differently will not be found.' ),
+	array( 'User exposure', 'REST /wp/v2/users, ?author=1 redirect, oEmbed author name, users in wp-sitemap-users-1.xml.', '' ),
+	array( 'Login surface', 'Whether wp-login.php is public, and signatures of rate-limit/CAPTCHA/2FA plugins; XML-RPC enabled and system.multicall available (one system.listMethods call).', 'Protection is detected from page signatures only. No login attempt is ever made.' ),
+	array( 'Info leaks', 'readme.html, license.txt, REST API namespaces of backup/file-manager plugins, PHP notices shown in the HTML.', '' ),
+	array( 'Email and DNS', 'SPF, DMARC policy, DKIM at common selectors, CAA and DNSSEC via DNS-over-HTTPS (Cloudflare).', 'DKIM with a custom selector cannot be found from outside.' ),
+	array( 'Reputation hints', 'Known crypto-miner script hosts, hidden spam links (hidden elements with pharma/casino links); Google Safe Browsing when an API key is configured.', 'This is not a malware scan of your files.' ),
+	array( 'WAF / CDN', 'Cloudflare, Sucuri, Wordfence and Akamai signatures (noted as a positive).', '' ),
+);
+$m_html = '<div class="wps-table"><table class="wps-hist"><tr><th>Area</th><th>What we check</th><th>Limits</th></tr>';
+foreach ( $m_rows as $r ) { $m_html .= '<tr><td><strong>' . $r[0] . '</strong></td><td>' . $r[1] . '</td><td>' . ( $r[2] ?: '-' ) . '</td></tr>'; }
+$m_html .= '</table></div>';
+wps_page( 'methodology', 'Scanner methodology',
+	wps_p( 'Every check is passive: only the requests a normal visitor could make (GET/HEAD, plus one XML-RPC <code>system.listMethods</code> call). No logins, no password guessing, no exploit payloads. At most 40 requests go to your site per scan; scans are rate-limited and need your confirmation that you own or may test the site.' )
+	. wps_h( 'Scoring' ) . wps_p( 'Each failed or warning finding subtracts points by severity: critical 25, high 15, medium 8, low 3, info 0. Grade A is 90+, B 80+, C 70+, D 60+, E 45+, F below. "Could not check" never counts as a pass and does not change the score.' )
+	. wps_h( 'Checks and their limits' ) . wps_html( $m_html )
+	. wps_h( 'Data sources' ) . wps_p( 'api.wordpress.org (core and plugin versions), Cloudflare DNS-over-HTTPS, crt.sh (Certificate Transparency), and optionally WPScan and Google Safe Browsing when keys are set. Lookups are cached for 24 hours.' )
+	. wps_p( 'A public scan cannot see your plugins list, users, file permissions or backups. That is what the <a href="/services/">audit</a> is for.' )
+);
 $blog_id = wps_page( 'blog', 'Blog', '' );
 
 $posts = array(
@@ -123,10 +150,9 @@ update_option( 'blogname', 'Aladdin Secure' );
 update_option( 'blogdescription', 'Your WordPress security genie' );
 update_option( 'permalink_structure', '/%postname%/' );
 
-$nav = '';
-foreach ( array( 'services' => 'Services', 'pricing' => 'Pricing', 'scanner' => 'Free scan', 'blog' => 'Blog', 'about' => 'About', 'contact' => 'Contact', 'account' => 'Sign up' ) as $s => $l ) {
-	$nav .= '<!-- wp:navigation-link {"label":"' . $l . '","url":"/' . $s . '/"} /-->';
-}
+$nav = '<!-- wp:navigation-submenu {"label":"Services","url":"/services/"} --><!-- wp:navigation-link {"label":"Services","url":"/services/"} /--><!-- wp:navigation-link {"label":"Pricing","url":"/pricing/"} /--><!-- wp:navigation-link {"label":"Methodology","url":"/methodology/"} /--><!-- /wp:navigation-submenu -->'
+	. '<!-- wp:navigation-link {"label":"Free scan","url":"/scanner/"} /--><!-- wp:navigation-link {"label":"Blog","url":"/blog/"} /--><!-- wp:navigation-link {"label":"About","url":"/about/"} /--><!-- wp:navigation-link {"label":"Contact","url":"/contact/"} /-->'
+	. '<!-- wp:navigation-link {"label":"Sign in / up","url":"/account/","className":"wps-nav-signin"} /-->';
 $navs = get_posts( array( 'post_type' => 'wp_navigation', 'numberposts' => -1 ) );
 foreach ( $navs as $n ) { wp_delete_post( $n->ID, true ); }
 wp_insert_post( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_title' => 'Main', 'post_content' => $nav ) );

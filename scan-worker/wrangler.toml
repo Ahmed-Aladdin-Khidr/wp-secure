@@ -3,3 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 routes = [ { pattern = "scan.aladdinpop.com", custom_domain = true } ]
 # secret: npx wrangler secret put WPS_SECRET
+
+[[kv_namespaces]]
+binding = "WPS_CACHE"
+id = "ed0b590e13ad400ca168763b3754fc8f"

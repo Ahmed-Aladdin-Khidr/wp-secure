@@ -69,6 +69,8 @@ final class WPS_Scanner {
 		update_post_meta( $id, '_wps_score', (int) $out['score'] );
 		update_post_meta( $id, '_wps_fails', $fails );
 		update_post_meta( $id, '_wps_findings', wp_slash( wp_json_encode( $out['checks'] ) ) );
+		update_post_meta( $id, '_wps_report', wp_slash( wp_json_encode( $out ) ) );
+		update_post_meta( $id, '_wps_grade', isset( $out['grade'] ) ? $out['grade'] : '' );
 		update_post_meta( $id, '_wps_ip_hash', $ip );
 		if ( $email ) {
 			update_post_meta( $id, '_wps_email', $email );
@@ -78,11 +80,11 @@ final class WPS_Scanner {
 	}
 
 	public static function cols( $c ) {
-		return array( 'cb' => $c['cb'], 'title' => 'Site', 'score' => 'Score', 'fails' => 'Fails', 'email' => 'Email', 'date' => 'Date' );
+		return array( 'cb' => $c['cb'], 'title' => 'Site', 'grade' => 'Grade', 'score' => 'Score', 'fails' => 'Fails', 'email' => 'Email', 'date' => 'Date' );
 	}
 
 	public static function col( $col, $id ) {
-		$map = array( 'score' => '_wps_score', 'fails' => '_wps_fails', 'email' => '_wps_email' );
+		$map = array( 'score' => '_wps_score', 'fails' => '_wps_fails', 'email' => '_wps_email', 'grade' => '_wps_grade' );
 		if ( isset( $map[ $col ] ) ) {
 			echo esc_html( (string) get_post_meta( $id, $map[ $col ], true ) );
 		}
@@ -123,7 +125,7 @@ final class WPS_Scanner {
 			foreach ( (array) $f as $c ) {
 				printf( '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $c['label'] ), esc_html( $c['status'] ), esc_html( $c['severity'] ), esc_html( $c['detail'] ) );
 			}
-			echo '</table>';
+			echo '</table><h4>Full JSON report</h4><textarea readonly style="width:100%;height:220px;font-family:monospace">' . esc_textarea( (string) get_post_meta( $p->ID, '_wps_report', true ) ) . '</textarea>';
 		}, 'wps_scan', 'normal' );
 	}
 
@@ -158,11 +160,11 @@ final class WPS_Scanner {
 		if ( ! $scans ) {
 			return '<p>No scans yet. <a href="/scanner/">Run one</a>.</p>';
 		}
-		$h = '<h3>Your scans</h3><table class="wps-hist"><tr><th>Site</th><th>Score</th><th>Fails</th><th>Date</th></tr>';
+		$h = '<h3>Your scans</h3><div class="wps-table"><table class="wps-hist"><tr><th>Site</th><th>Score</th><th>Fails</th><th>Date</th></tr>';
 		foreach ( $scans as $p ) {
 			$h .= sprintf( '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>', esc_html( $p->post_title ), esc_html( get_post_meta( $p->ID, '_wps_score', true ) ), esc_html( get_post_meta( $p->ID, '_wps_fails', true ) ), esc_html( get_the_date( 'j M Y H:i', $p ) ) );
 		}
-		return $h . '</table>';
+		return $h . '</table></div>';
 	}
 
 	public function rest_scan( WP_REST_Request $r ) {
@@ -197,13 +199,13 @@ final class WPS_Scanner {
 		set_transient( $q['key'], $q['used'] + 1, DAY_IN_SECONDS );
 		$cache = 'wps_res_' . md5( $target['base'] );
 		$hit   = get_transient( $cache );
-		if ( $hit ) {
+		if ( $hit && ! is_user_logged_in() ) {
 			self::save( $target['base'], $hit, $email, $ip );
 			$hit['remaining'] = $q['remaining'] - 1;
 			return $hit;
 		}
 		if ( $worker ) {
-			$res = wp_remote_post( WPS_WORKER_URL, array( 'timeout' => 45, 'headers' => array( 'Content-Type' => 'application/json', 'X-WPS-Secret' => WPS_WORKER_SECRET ), 'body' => wp_json_encode( array( 'url' => $target['host'] ) ) ) );
+			$res = wp_remote_post( WPS_WORKER_URL, array( 'timeout' => 60, 'headers' => array( 'Content-Type' => 'application/json', 'X-WPS-Secret' => WPS_WORKER_SECRET ), 'body' => wp_json_encode( array( 'url' => $target['host'] ) ) ) );
 			$out = is_wp_error( $res ) ? null : json_decode( wp_remote_retrieve_body( $res ), true );
 			if ( ! is_array( $out ) || ! empty( $out['error'] ) ) {
 				return new WP_Error( 'scan_failed', is_array( $out ) && ! empty( $out['error'] ) ? $out['error'] : 'The scanner service is not reachable right now.', array( 'status' => 400 ) );
@@ -214,6 +216,13 @@ final class WPS_Scanner {
 		}
 		set_transient( $cache, $out, 15 * MINUTE_IN_SECONDS );
 		self::save( $target['base'], $out, $email, $ip );
+		if ( is_user_logged_in() && function_exists( 'wps_send_mail' ) ) {
+			$lines = array();
+			foreach ( (array) ( $out['top5'] ?? array() ) as $t ) {
+				$lines[] = '- [' . $t['severity'] . '] ' . $t['label'] . ': ' . $t['fix'];
+			}
+			$out['emailed'] = wps_send_mail( wp_get_current_user()->user_email, 'Your Aladdin Secure report: ' . $target['host'] . ' (' . ( $out['grade'] ?? '?' ) . ')', 'Site: ' . $out['site'] . "\nGrade: " . ( $out['grade'] ?? '?' ) . ' (' . (int) $out['score'] . "/100)\n\nTop fixes:\n" . implode( "\n", $lines ) . "\n\nFull report: " . home_url( '/account/' ) . "\n\nAladdin Secure, built by Ahmed Aladdin" );
+		}
 		$out['remaining'] = $q['remaining'] - 1;
 		return $out;
 	}

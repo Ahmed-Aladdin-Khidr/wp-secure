@@ -102,3 +102,4 @@ add_filter( 'login_headerurl', function () { return home_url( '/' ); } );
 add_filter( 'login_headertext', function () { return 'Aladdin Secure'; } );
 // Site Icon (set in Customizer) drives wp-admin/login; theme prints its own set on the front end.
 add_action( 'wp', function () { if ( ! is_admin() ) { remove_action( 'wp_head', 'wp_site_icon', 99 ); } } );
+add_action( 'init', function () { add_post_type_support( 'page', 'excerpt' ); } );

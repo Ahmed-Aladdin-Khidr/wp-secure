@@ -1,0 +1,6 @@
+{
+ "name": "aladdin-secure-scan-worker",
+ "private": true,
+ "type": "module",
+ "scripts": { "test": "node --test test/*.test.mjs", "fixtures": "node test/run-real.mjs wordpress.org techcrunch.com blog.ted.com wpbeginner.com make.wordpress.org aladdinpop.com" }
+}
