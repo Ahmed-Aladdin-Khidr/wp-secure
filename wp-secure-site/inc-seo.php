@@ -28,7 +28,8 @@ function wps_seo_ctx() {
 		$desc = wp_trim_words( wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) ?: get_post_field( 'post_content', get_queried_object_id() ) ), 28, '...' );
 	}
 	$url = is_front_page() ? home_url( '/' ) : ( is_home() ? get_permalink( get_option( 'page_for_posts' ) ) : ( is_singular() ? get_permalink() : home_url( add_query_arg( array() ) ) ) );
-	return array( 'slug' => $slug, 'title' => $m[0], 'desc' => $desc ?: get_bloginfo( 'description' ), 'img' => get_theme_file_uri( 'assets/og/' . $m[2] . '.jpg' ), 'url' => $url );
+	$img = get_theme_file_uri( 'assets/og/' . $m[2] . '.jpg' ); $iw = 1200; $ih = 630;
+	return array( 'slug' => $slug, 'title' => $m[0], 'desc' => $desc ?: get_bloginfo( 'description' ), 'img' => $img, 'iw' => $iw, 'ih' => $ih, 'url' => $url );
 }
 
 add_filter( 'pre_get_document_title', function ( $t ) {
@@ -46,7 +47,7 @@ add_action( 'wp_head', function () {
 	}
 	$og = array(
 		'og:type' => is_single() ? 'article' : 'website', 'og:site_name' => 'Aladdin Secure', 'og:title' => $ti, 'og:description' => $c['desc'],
-		'og:url' => $c['url'], 'og:image' => $c['img'], 'og:image:width' => '1200', 'og:image:height' => '630', 'og:image:alt' => $ti, 'og:locale' => 'en_US',
+		'og:url' => $c['url'], 'og:image' => $c['img'], 'og:image:width' => (string) $c['iw'], 'og:image:height' => (string) $c['ih'], 'og:image:alt' => $ti, 'og:locale' => 'en_US',
 	);
 	foreach ( $og as $k => $v ) {
 		echo '<meta property="' . esc_attr( $k ) . '" content="' . esc_attr( $v ) . "\">\n";

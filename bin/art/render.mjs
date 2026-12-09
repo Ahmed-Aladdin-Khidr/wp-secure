@@ -20,6 +20,7 @@ const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPag
 for (const [slug, kick, title, chip] of posts) {
   await p.setContent(`<style>${base}</style><div class="st"></div><div class="frame"></div><div class="k"><small>${kick}</small><h1>${title}</h1></div><div class="m">${mark}</div><div class="ic">${chip}</div><div class="tent"></div>`);
   await p.screenshot({ path: `${out}${slug}.png` });
+  await p.setViewportSize({ width: 1200, height: 630 }); await p.screenshot({ path: out + `../og/post-${slug}.jpg`, type: 'jpeg', quality: 85 }); await p.setViewportSize({ width: 1200, height: 675 });
 }
 // in-post diagrams (light, parchment)
 const dia = `*{margin:0;box-sizing:border-box}body{width:1200px;height:600px;background:#fbf6ea;font-family:Arial;color:#1c1a3a;padding:50px 60px}h2{font:700 34px Georgia;margin-bottom:28px}

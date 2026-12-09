@@ -492,7 +492,7 @@ html,body{overflow-x:clip}
 .wps-pill .wps-btn:disabled{opacity:.55;cursor:not-allowed}
 .wps-email-row{margin-top:1rem}
 .wps-consent{display:flex;gap:.7rem;align-items:flex-start;margin:1rem 0 .3rem;cursor:pointer;font-size:.92rem;line-height:1.4}
-.wps-consent input{position:absolute;opacity:0;width:1px;height:1px}
+.wps-consent input:has(+.wps-tick){position:absolute;opacity:0;width:1px;height:1px}
 .wps-tick{flex:0 0 22px;height:22px;border:2px solid var(--gold-ink);border-radius:6px;rotate:45deg;scale:.8;margin-top:.1rem;display:grid;place-items:center;transition:background .2s}
 .wps-tick::after{content:"";width:6px;height:6px;background:var(--night);scale:0;transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
 .wps-consent input:checked+.wps-tick{background:var(--gold)}.wps-consent input:checked+.wps-tick::after{scale:1}
@@ -534,3 +534,5 @@ html,body{overflow-x:clip}
 .wps-cta-band p:has(.wps-btn){display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .wps-cta-band .wps-btn{padding:.85rem 1.6rem!important;min-width:150px;justify-content:center}
 @media (max-width:640px){.wps-page-hero .wps-moon{width:44px;height:44px;top:14px;right:12px;opacity:.7}}
+.wps-signup input[type=checkbox],.wps-consent input[type=checkbox]:not(:has(+.wps-tick)){accent-color:#b8860b;width:18px;height:18px;flex:0 0 18px;margin-top:.15rem}
+.wps-signup input:not([type=checkbox]){background:var(--parchment)!important;border-radius:14px!important;border:1px solid var(--line)!important;padding:.8rem 1rem!important}

@@ -96,7 +96,12 @@ add_action( 'login_enqueue_scripts', function () {
 	.login form{background:#fbf6ea;border:1px solid #e7b54a;border-radius:16px;box-shadow:0 30px 60px -30px #000}
 	.login .button-primary{background:linear-gradient(135deg,#f6d58a,#e7b54a);border:0;color:#1a1300;font-weight:700;border-radius:10px;text-shadow:none}
 	.login #nav a,.login #backtoblog a,.login .privacy-policy-link{color:#e6e3f7!important}
-	.login label{color:#1c1a3a}</style>';
+	.login label{color:#1c1a3a}
+	.login form{border-radius:50% 50% 16px 16px/30px 30px 16px 16px!important;padding-top:40px!important}
+	.wp-core-ui .button-primary{background:linear-gradient(135deg,#f6d58a,#e7b54a)!important;border:0!important;color:#1a1300!important;font-weight:700;border-radius:10px!important;box-shadow:0 6px 18px -8px #e7b54a!important}
+	.login input[type=text],.login input[type=password]{background:#fffdf7!important;border:1px solid #e8dcc0!important;border-radius:12px!important}
+	.login input:focus{border-color:#e7b54a!important;box-shadow:0 0 0 3px #e7b54a40,0 0 18px #2dd4bf55!important;outline:none}
+	.login .button.wp-hide-pw .dashicons{color:#8a5a00}.login input[type=checkbox]{accent-color:#b8860b}</style>';
 } );
 add_filter( 'login_headerurl', function () { return home_url( '/' ); } );
 add_filter( 'login_headertext', function () { return 'Aladdin Secure'; } );

@@ -30,6 +30,7 @@ function wps_send_mail( $to, $subject, $text ) {
 		'to'          => array( array( 'email' => $to ) ),
 		'subject'     => $subject,
 		'textContent' => $text,
+		'htmlContent' => wps_mail_html( $subject, $text ),
 	);
 	$key = wps_brevo_key();
 	if ( defined( 'WPS_WORKER_URL' ) && defined( 'WPS_WORKER_SECRET' ) && get_option( 'wps_mail_via_worker' ) ) {
@@ -96,4 +97,18 @@ function wps_settings_page() {
 		echo '<tr><td>' . esc_html( implode( '</td><td>', array_map( 'strval', $l ) ) ) . '</td></tr>';
 	}
 	echo '</table></div>';
+}
+
+// Themed HTML email (table layout, inline styles): night header with lamp mark, parchment body, gold button for the first link.
+function wps_mail_html( $subject, $text ) {
+	$body = make_clickable( nl2br( esc_html( $text ) ) );
+	$logo = esc_url( home_url( '/wp-content/themes/wp-secure-site/assets/brand/icon-192.png' ) );
+	return '<!doctype html><html><body style="margin:0;background:#0b0b2b;padding:24px 0;font-family:Arial,sans-serif">'
+		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">'
+		. '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%">'
+		. '<tr><td align="center" style="padding:24px"><img src="' . $logo . '" width="64" height="64" alt="Aladdin Secure"><div style="font-family:Georgia,serif;font-size:22px;color:#f6d58a;margin-top:8px">Aladdin Secure</div></td></tr>'
+		. '<tr><td style="background:#fbf6ea;border-radius:60px 60px 14px 14px;padding:40px 32px 28px;color:#1c1a3a;font-size:15px;line-height:1.6;border-top:3px solid #e7b54a">'
+		. '<h1 style="font-family:Georgia,serif;font-size:20px;margin:0 0 16px;color:#1c1a3a">' . esc_html( $subject ) . '</h1>' . $body . '</td></tr>'
+		. '<tr><td align="center" style="padding:20px;color:#cfcbe8;font-size:12px">Built by Ahmed Aladdin · <a href="https://aladdinpop.com/" style="color:#f6d58a">aladdinpop.com</a></td></tr>'
+		. '</table></td></tr></table></body></html>';
 }
