@@ -74,7 +74,7 @@ wps_page( 'scanner', 'Free WordPress security scanner', "<!-- wp:shortcode -->[w
 wps_page( 'about', 'About',
 	wps_p( 'Aladdin Secure is a WordPress security service built by <strong>Ahmed Aladdin</strong>, a WordPress developer. It offers audits, hardening and monthly care for business sites that cannot afford a breach or a week offline.' )
 	. wps_p( 'Security advice should be specific and checkable. That is why the scanner is free and its code is public: you can see exactly what it looks at.' )
-	. wps_h( 'Built by Ahmed Aladdin' ) . wps_p( 'I build and harden WordPress sites: custom themes and plugins, performance and security. This site itself is a custom block theme, a scanner plugin I wrote and ACF-powered plans.' )
+	. wps_h( 'Built by Ahmed Aladdin' ) . wps_html( '<figure class="wps-portrait"><img src="/wp-content/themes/wp-secure-site/assets/brand/ahmed-400.webp" srcset="/wp-content/themes/wp-secure-site/assets/brand/ahmed-192.webp 192w, /wp-content/themes/wp-secure-site/assets/brand/ahmed-400.webp 400w" sizes="220px" width="220" height="220" alt="Ahmed Aladdin" loading="lazy"></figure>' ) . wps_p( 'I build and harden WordPress sites: custom themes and plugins, performance and security. This site itself is a custom block theme, a scanner plugin I wrote and ACF-powered plans.' )
 	. wps_p( '<a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">Portfolio: aladdinpop.com</a> · <a href="https://github.com/Ahmed-Aladdin-Khidr/wp-secure">Source on GitHub</a>' )
 );
 wps_page( 'contact', 'Summon help', "<!-- wp:shortcode -->[wps_contact]<!-- /wp:shortcode -->\n" );

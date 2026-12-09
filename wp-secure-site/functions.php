@@ -129,7 +129,7 @@ add_shortcode( 'wps_toc', function () {
 	return $h . '</ol></nav>';
 } );
 add_shortcode( 'wps_author', function () {
-	return '<aside class="wps-author wps-card"><span class="wps-avatar" aria-hidden="true">AA</span><div><strong>Ahmed Aladdin</strong><p>WordPress developer. I build and harden WordPress sites and wrote this scanner.</p><a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">aladdinpop.com</a></div></aside>';
+	return '<aside class="wps-author wps-card"><img class="wps-avatar wps-photo" src="/wp-content/themes/wp-secure-site/assets/brand/ahmed-96.webp" srcset="/wp-content/themes/wp-secure-site/assets/brand/ahmed-96.webp 96w, /wp-content/themes/wp-secure-site/assets/brand/ahmed-192.webp 192w" sizes="56px" width="56" height="56" alt="Ahmed Aladdin" loading="lazy"><div><strong>Ahmed Aladdin</strong><p>WordPress developer. I build and harden WordPress sites and wrote this scanner.</p><a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">aladdinpop.com</a></div></aside>';
 } );
 add_shortcode( 'wps_related', function () {
 	$q = get_posts( array( 'post_type' => 'post', 'numberposts' => 2, 'post__not_in' => array( get_the_ID() ) ) );

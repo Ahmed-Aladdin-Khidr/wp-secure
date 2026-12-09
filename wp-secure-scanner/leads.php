@@ -21,7 +21,7 @@ add_shortcode( 'wps_contact', function () {
 		return '<div class="wps-field wps-float" data-m="carpet">' . $ico( $icon ) . $input . '<label for="wpsc-' . $id . '">' . $label . '</label><p class="wps-ferr" id="wpsc-' . $id . '-err" aria-live="polite"></p></div>';
 	};
 	$aside = '<aside class="wps-contact-aside" data-m="summon"><img src="' . esc_url( get_theme_file_uri( 'assets/brand/mark.svg' ) ) . '" width="88" height="88" alt="" class="wps-aside-lamp">'
-		. '<div class="wps-me"><span class="wps-avatar" aria-hidden="true">AA</span><div><strong>Built by Ahmed Aladdin</strong><span>WordPress developer</span></div></div>'
+		. '<div class="wps-me"><img class="wps-avatar wps-photo" src="/wp-content/themes/wp-secure-site/assets/brand/ahmed-96.webp" srcset="/wp-content/themes/wp-secure-site/assets/brand/ahmed-96.webp 96w, /wp-content/themes/wp-secure-site/assets/brand/ahmed-192.webp 192w" sizes="56px" width="56" height="56" alt="Ahmed Aladdin" loading="lazy"><div><strong>Built by Ahmed Aladdin</strong><span>WordPress developer</span></div></div>'
 		. '<ul class="wps-trust"><li>I reply within one business day.</li><li>Fixed quote before any work starts.</li><li>Your message is used only to reply.</li></ul>'
 		. '<p class="wps-aside-links"><a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">aladdinpop.com</a></p></aside>';
 	return '<div class="wps-contact-wrap wps-wide">' . $aside . '<form class="wps-contact wps-card" novalidate data-m="descend">'

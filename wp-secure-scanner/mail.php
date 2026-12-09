@@ -109,6 +109,6 @@ function wps_mail_html( $subject, $text ) {
 		. '<tr><td align="center" style="padding:24px"><img src="' . $logo . '" width="64" height="64" alt="Aladdin Secure"><div style="font-family:Georgia,serif;font-size:22px;color:#f6d58a;margin-top:8px">Aladdin Secure</div></td></tr>'
 		. '<tr><td style="background:#fbf6ea;border-radius:60px 60px 14px 14px;padding:40px 32px 28px;color:#1c1a3a;font-size:15px;line-height:1.6;border-top:3px solid #e7b54a">'
 		. '<h1 style="font-family:Georgia,serif;font-size:20px;margin:0 0 16px;color:#1c1a3a">' . esc_html( $subject ) . '</h1>' . $body . '</td></tr>'
-		. '<tr><td align="center" style="padding:20px;color:#cfcbe8;font-size:12px">Built by Ahmed Aladdin · <a href="https://aladdinpop.com/" style="color:#f6d58a">aladdinpop.com</a></td></tr>'
+		. '<tr><td align="center" style="padding:20px;color:#cfcbe8;font-size:12px"><img src="' . esc_url( home_url( '/wp-content/themes/wp-secure-site/assets/brand/ahmed-96.webp' ) ) . '" width="48" height="48" alt="Ahmed Aladdin" style="border-radius:50%;border:2px solid #e7b54a;vertical-align:middle;margin-right:8px">Built by Ahmed Aladdin · <a href="https://aladdinpop.com/" style="color:#f6d58a">aladdinpop.com</a></td></tr>'
 		. '</table></td></tr></table></body></html>';
 }
