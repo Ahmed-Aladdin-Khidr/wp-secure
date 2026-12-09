@@ -47,7 +47,7 @@ $art = '<div class="wps-art"><div class="wps-halo"></div><div class="wps-wind" a
 	. '<div class="wps-chip wps-glass c2"><span class="wps-gem ruby"></span>Users exposed via REST</div>'
 	. '<div class="wps-chip wps-glass c3"><span class="wps-gem amber"></span>Version in meta tag</div></div>';
 $home = wps_section(
-	wps_html( '<div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><div class="wps-tent-bottom" aria-hidden="true"></div><div class="wps-hero-grid"><div><span class="wps-kicker">' . $star . ' Your WordPress security genie</span><h1>Make a wish: <span class="wps-gt">scan your site</span> before attackers do.</h1><p class="wps-lead">Real passive checks on what anyone can see from outside, each with a severity and a clear fix. Then I can harden it for you, or you do it yourself.</p>' )
+	wps_html( '<div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><div class="wps-tent-bottom" aria-hidden="true"></div><div class="wps-hero-grid"><div><span class="wps-kicker">' . $star . ' Free WordPress security scanner</span><h1>Check your site&#8217;s <span class="wps-gt">WordPress security</span> in a minute.</h1><p class="wps-lead">Free, passive WordPress security check: HTTPS, headers, versions, exposed files and logins. Get a grade and clear fixes.</p>' )
 	. "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n"
 	. wps_html( '<div class="wps-trust"><span>' . $star . 'Public signals only</span><span>' . $star . 'A fix for every finding</span><span>' . $star . 'Open-source scanner</span></div></div>' . $art . '</div>' ),
 	'', 'wps-hero'

@@ -570,9 +570,8 @@ html{scroll-padding-top:110px}@media (max-width:640px){html{scroll-padding-top:8
  .wps-hero-grid .wps-art{order:2!important;min-height:200px!important;transform:scale(.62);transform-origin:top center;margin:-.5rem 0 -80px}
  .wps-hero-grid .wps-art :is(.wps-chip,[class*=tag],[class*=label]){display:none!important}
  .wps-hero:not(.wps-page-hero) .wps-moon{left:12px!important;right:auto!important;top:10px!important;width:36px!important;height:36px!important;opacity:.75}
- .wps-hero .wps-kicker{display:none}
  .wps-hero:not(.wps-page-hero) h1{font-size:clamp(1.75rem,8.4vw,2.2rem)!important;line-height:1.1;margin:.6rem 0 .5rem!important}
- .wps-hero:not(.wps-page-hero) .wps-lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.98rem;margin:0 0 .8rem}
+ .wps-hero:not(.wps-page-hero) .wps-lead{font-size:.98rem;margin:0 0 .8rem}
  .wps-hero .wps-trust{display:none}
  .wps-hero .wps-scan,.wps-hero .wps-scan-card{width:100%;max-width:100%;box-sizing:border-box;margin:0}
  .wps-hero .wps-scan-card{padding:1.8rem 1rem 1rem!important}
@@ -590,3 +589,4 @@ html{scroll-padding-top:110px}@media (max-width:640px){html{scroll-padding-top:8
  .wps-hero .wps-scan{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
  .wps-hero .wps-email-row label{white-space:nowrap}
 }
+@media (max-width:640px){.wps-hero .wps-kicker{font-size:.66rem;letter-spacing:.12em;white-space:nowrap;padding:.3rem .7rem}.wps-hero:not(.wps-page-hero) h1{font-size:clamp(1.6rem,7.6vw,2rem)!important}}
