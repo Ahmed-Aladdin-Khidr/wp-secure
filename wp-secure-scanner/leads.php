@@ -14,7 +14,7 @@ add_action( 'init', function () {
 
 add_shortcode( 'wps_contact', function () {
 	wp_enqueue_style( 'wps-scanner', plugins_url( 'assets/scanner.css', __FILE__ ), array(), '0.3.0' );
-	wp_enqueue_script( 'wps-contact', plugins_url( 'assets/contact.js', __FILE__ ), array(), '0.3.0', true );
+	wp_enqueue_script( 'wps-contact', plugins_url( 'assets/contact.js', __FILE__ ), array(), '0.4.0', true );
 	wp_localize_script( 'wps-contact', 'WPSC', array( 'endpoint' => esc_url_raw( rest_url( 'wps/v1/contact' ) ), 'nonce' => wp_create_nonce( 'wps_contact' ) ) );
 	$ico = function ( $i ) { return '<svg class="wps-fico" aria-hidden="true"><use href="' . esc_url( get_theme_file_uri( 'assets/icons.svg' ) ) . '#' . $i . '"/></svg>'; };
 	$f = function ( $id, $label, $input, $icon ) use ( $ico ) {
