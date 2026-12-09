@@ -123,3 +123,13 @@ add_filter( 'render_block_core/post-excerpt', function ( $html ) {
 	}
 	return $html . '<div class="wps-chips">' . $c . '</div>';
 } );
+
+// Canonical for archives/search (core only prints it on singular views); search limited to posts.
+add_action( 'wp_head', function () {
+	if ( is_singular() || is_404() || is_front_page() || is_home() ) { return; }
+	$u = is_search() ? home_url( '/?s=' . rawurlencode( get_search_query() ) ) : ( is_home() ? get_permalink( get_option( 'page_for_posts' ) ) : get_pagenum_link( max( 1, (int) get_query_var( 'paged' ) ) ) );
+	echo '<link rel="canonical" href="' . esc_url( $u ) . '">' . "\n";
+}, 2 );
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) { $q->set( 'post_type', 'post' ); }
+} );
