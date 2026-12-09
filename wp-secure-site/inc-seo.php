@@ -76,11 +76,7 @@ add_action( 'wp_head', function () {
 			'author' => array( '@type' => 'Person', 'name' => 'Ahmed Aladdin', 'url' => 'https://aladdinpop.com/' ), 'publisher' => array( '@id' => home_url( '/#org' ) ), 'mainEntityOfPage' => get_permalink() );
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES ) . "</script>\n";
-	// GTM slot: set option wps_gtm_id (e.g. GTM-XXXX) to enable; nothing is loaded otherwise.
-	$gtm = get_option( 'wps_gtm_id' );
-	if ( $gtm && preg_match( '/^GTM-[A-Z0-9]+$/', $gtm ) ) {
-		echo "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" . esc_js( $gtm ) . "');</script>\n";
-	}
+	// GTM is output once by the scanner plugin (tracking.php).
 }, 1 );
 
 add_shortcode( 'wps_faq', function () {
