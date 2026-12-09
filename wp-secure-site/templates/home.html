@@ -1,14 +1,18 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"3rem","bottom":"4rem","left":"1.5rem","right":"1.5rem"}}},"layout":{"type":"constrained","contentSize":"1080px"}} -->
-<main class="wp-block-group" style="padding-top:3rem;padding-right:1.5rem;padding-bottom:4rem;padding-left:1.5rem"><!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Security notes</h1>
-<!-- /wp:heading -->
-<!-- wp:query {"queryId":1,"query":{"perPage":10,"postType":"post","inherit":true}} -->
+<!-- wp:html --><section class="wps-hero wps-page-hero"><div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><img class="wps-page-lamp" src="/wp-content/themes/wp-secure-site/assets/brand/mark.svg" width="72" height="72" alt=""><h1>Security notes</h1><p class="wps-lead">Practical WordPress security guides, written from real scans.</p><div class="wps-tent-bottom" aria-hidden="true"></div></section><!-- /wp:html -->
+<!-- wp:group {"tagName":"main","className":"wps-page-main wps-blog","layout":{"type":"default"}} -->
+<main class="wp-block-group wps-page-main wps-blog"><!-- wp:query {"queryId":1,"query":{"perPage":12,"postType":"post","inherit":true}} -->
 <div class="wp-block-query"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
-<!-- wp:group {"className":"wps-card","layout":{"type":"constrained"}} -->
-<div class="wp-block-group wps-card"><!-- wp:post-title {"isLink":true,"fontSize":"large"} /-->
-<!-- wp:post-excerpt {"excerptLength":24} /-->
-<!-- wp:post-date {"fontSize":"small"} /--></div>
+<!-- wp:group {"className":"wps-card wps-post-card","layout":{"type":"default"}} -->
+<div class="wp-block-group wps-card wps-post-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"medium_large"} /-->
+<!-- wp:group {"className":"wps-post-card-body","layout":{"type":"default"}} -->
+<div class="wp-block-group wps-post-card-body"><!-- wp:post-terms {"term":"category","className":"wps-chip-cat"} /-->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+<!-- wp:post-excerpt {"excerptLength":22} /-->
+<!-- wp:group {"className":"wps-meta","layout":{"type":"flex"}} -->
+<div class="wp-block-group wps-meta"><!-- wp:post-date /--><!-- wp:shortcode -->[wps_readtime]<!-- /wp:shortcode --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 <!-- wp:query-pagination /--></div>

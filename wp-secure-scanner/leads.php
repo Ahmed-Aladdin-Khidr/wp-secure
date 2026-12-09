@@ -16,15 +16,22 @@ add_shortcode( 'wps_contact', function () {
 	wp_enqueue_style( 'wps-scanner', plugins_url( 'assets/scanner.css', __FILE__ ), array(), '0.3.0' );
 	wp_enqueue_script( 'wps-contact', plugins_url( 'assets/contact.js', __FILE__ ), array(), '0.3.0', true );
 	wp_localize_script( 'wps-contact', 'WPSC', array( 'endpoint' => esc_url_raw( rest_url( 'wps/v1/contact' ) ), 'nonce' => wp_create_nonce( 'wps_contact' ) ) );
-	$f = function ( $id, $label, $input ) {
-		return '<div class="wps-field"><label for="wpsc-' . $id . '">' . $label . '</label>' . $input . '<p class="wps-ferr" id="wpsc-' . $id . '-err" aria-live="polite"></p></div>';
+	$ico = function ( $i ) { return '<svg class="wps-fico" aria-hidden="true"><use href="' . esc_url( get_theme_file_uri( 'assets/icons.svg' ) ) . '#' . $i . '"/></svg>'; };
+	$f = function ( $id, $label, $input, $icon ) use ( $ico ) {
+		return '<div class="wps-field wps-float" data-m="carpet">' . $ico( $icon ) . $input . '<label for="wpsc-' . $id . '">' . $label . '</label><p class="wps-ferr" id="wpsc-' . $id . '-err" aria-live="polite"></p></div>';
 	};
-	return '<form class="wps-contact wps-card" novalidate>'
-		. '<div class="wps-2col">' . $f( 'name', 'Name', '<input id="wpsc-name" name="name" required maxlength="100" autocomplete="name" aria-describedby="wpsc-name-err">' )
-		. $f( 'email', 'Email', '<input id="wpsc-email" name="email" type="email" required maxlength="190" autocomplete="email" aria-describedby="wpsc-email-err">' ) . '</div>'
-		. $f( 'message', 'Message', '<textarea id="wpsc-message" name="message" rows="6" required minlength="10" maxlength="4000" aria-describedby="wpsc-message-err"></textarea>' )
+	$aside = '<aside class="wps-contact-aside" data-m="summon"><img src="' . esc_url( get_theme_file_uri( 'assets/brand/mark.svg' ) ) . '" width="88" height="88" alt="" class="wps-aside-lamp">'
+		. '<div class="wps-me"><span class="wps-avatar" aria-hidden="true">AA</span><div><strong>Built by Ahmed Aladdin</strong><span>WordPress developer</span></div></div>'
+		. '<ul class="wps-trust"><li>I reply within one business day.</li><li>Fixed quote before any work starts.</li><li>Your message is used only to reply.</li></ul>'
+		. '<p class="wps-aside-links"><a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">aladdinpop.com</a></p></aside>';
+	return '<div class="wps-contact-wrap wps-wide">' . $aside . '<form class="wps-contact wps-card" novalidate data-m="descend">'
+		. '<h2 class="wps-form-title">Make your wish</h2>'
+		. $f( 'name', 'Your name', '<input id="wpsc-name" name="name" required maxlength="100" autocomplete="name" placeholder=" " aria-describedby="wpsc-name-err">', 'crescent' )
+		. $f( 'email', 'Email', '<input id="wpsc-email" name="email" type="email" required maxlength="190" autocomplete="email" placeholder=" " aria-describedby="wpsc-email-err">', 'key' )
+		. $f( 'message', 'How can I help?', '<textarea id="wpsc-message" name="message" rows="6" required minlength="10" maxlength="4000" placeholder=" " aria-describedby="wpsc-message-err wpsc-count"></textarea>', 'lamp' )
+		. '<p class="wps-count" id="wpsc-count" aria-live="off">0 / 4000</p>'
 		. '<div class="wps-hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>'
-		. '<button type="submit" class="wps-btn">Send</button><p class="wps-note">We store your message only to reply. <a href="' . esc_url( home_url( '/privacy/' ) ) . '">Privacy</a></p><div class="wps-cout" role="status" aria-live="polite"></div></form>';
+		. '<button type="submit" class="wps-btn wps-send"><span>Send my wish</span></button><p class="wps-note"><a href="' . esc_url( home_url( '/privacy/' ) ) . '">Privacy</a></p><div class="wps-cout" role="status" aria-live="polite"></div></form></div>';
 } );
 
 add_action( 'rest_api_init', function () {

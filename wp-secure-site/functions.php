@@ -103,3 +103,35 @@ add_filter( 'login_headertext', function () { return 'Aladdin Secure'; } );
 // Site Icon (set in Customizer) drives wp-admin/login; theme prints its own set on the front end.
 add_action( 'wp', function () { if ( ! is_admin() ) { remove_action( 'wp_head', 'wp_site_icon', 99 ); } } );
 add_action( 'init', function () { add_post_type_support( 'page', 'excerpt' ); } );
+
+// Blog helpers: reading time, table of contents (auto ids on h2), author box, related posts.
+add_shortcode( 'wps_readtime', function () {
+	$w = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', get_the_ID() ) ) );
+	return '<span class="wps-readtime">' . max( 1, (int) ceil( $w / 220 ) ) . ' min read</span>';
+} );
+add_filter( 'the_content', function ( $c ) {
+	if ( ! is_singular( 'post' ) ) { return $c; }
+	return preg_replace_callback( '/<h2([^>]*)>(.*?)<\/h2>/s', function ( $m ) {
+		if ( false !== strpos( $m[1], 'id=' ) ) { return $m[0]; }
+		return '<h2' . $m[1] . ' id="' . esc_attr( sanitize_title( wp_strip_all_tags( $m[2] ) ) ) . '">' . $m[2] . '</h2>';
+	}, $c );
+}, 20 );
+add_shortcode( 'wps_toc', function () {
+	preg_match_all( '/<h2[^>]*>(.*?)<\/h2>/s', get_post_field( 'post_content', get_the_ID() ), $m );
+	if ( count( $m[1] ) < 2 ) { return ''; }
+	$h = '<nav class="wps-toc wps-card" aria-label="Contents"><strong>In this guide</strong><ol>';
+	foreach ( $m[1] as $t ) { $t = wp_strip_all_tags( $t ); $h .= '<li><a href="#' . esc_attr( sanitize_title( $t ) ) . '">' . esc_html( $t ) . '</a></li>'; }
+	return $h . '</ol></nav>';
+} );
+add_shortcode( 'wps_author', function () {
+	return '<aside class="wps-author wps-card"><span class="wps-avatar" aria-hidden="true">AA</span><div><strong>Ahmed Aladdin</strong><p>WordPress developer. I build and harden WordPress sites and wrote this scanner.</p><a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://aladdinpop.com/" rel="me">aladdinpop.com</a></div></aside>';
+} );
+add_shortcode( 'wps_related', function () {
+	$q = get_posts( array( 'post_type' => 'post', 'numberposts' => 2, 'post__not_in' => array( get_the_ID() ) ) );
+	if ( ! $q ) { return ''; }
+	$h = '<section class="wps-related"><h2>Keep reading</h2><div class="wps-related-grid">';
+	foreach ( $q as $p ) {
+		$h .= '<a class="wps-card wps-post-card" href="' . esc_url( get_permalink( $p ) ) . '">' . get_the_post_thumbnail( $p, 'medium_large', array( 'loading' => 'lazy' ) ) . '<span class="wps-post-card-body"><strong>' . esc_html( get_the_title( $p ) ) . '</strong></span></a>';
+	}
+	return $h . '</div></section>';
+} );

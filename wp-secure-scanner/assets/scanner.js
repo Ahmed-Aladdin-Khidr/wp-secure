@@ -3,9 +3,10 @@
   if (!root || !window.WPS) return;
   var form = root.querySelector('.wps-form'), out = root.querySelector('.wps-out'), btn = form.querySelector('button');
   var left = root.querySelector('.wps-left');
-  function showLeft(n, user) { left.textContent = n + ' free scan' + (n === 1 ? '' : 's') + ' left today' + (user ? '.' : ' (create a free account for 20 a day).'); }
+  function showLeft(n, user) { left.textContent = n + ' free scan' + (n === 1 ? '' : 's') + ' left today'; var m = root.querySelector('.wps-more'); if (m && user) m.hidden = true; }
+  var hint = root.querySelector('.wps-hint'); form.consent.addEventListener('change', function () { btn.disabled = !form.consent.checked; hint.textContent = form.consent.checked ? '' : 'Tick the box to start the scan.'; });
   fetch(WPS.quota, { credentials: 'same-origin', headers: { 'X-WP-Nonce': WPS.nonce } }).then(function (r) { return r.json(); }).then(function (q) { showLeft(q.remaining, q.user); window.WPS_USER = q.user; }).catch(function () {});
-  var CHECKS = ['HTTPS and redirect', 'Security headers', 'WordPress and plugin versions', 'xmlrpc.php', 'Uploads directory listing', 'REST user list', '?author= enumeration', 'Exposed files and backups', 'Login page'];
+  var CHECKS = ['HTTPS and certificate', 'Security headers and cookies', 'WordPress core version', 'Plugins and themes', 'Exposed files and backups', 'User exposure', 'Login and XML-RPC', 'Info leaks', 'Email and DNS', 'Reputation and WAF'];
   function progress() {
     var box = el('div', 'wps-progress'); box.setAttribute('role', 'status');
     var sm = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sm.setAttribute('viewBox', '0 0 120 90'); sm.setAttribute('class', 'wps-smoke'); sm.setAttribute('aria-hidden', 'true');
@@ -83,6 +84,6 @@
         out = outer;
       })
       .catch(function () { stop(); out.appendChild(el('p', 'wps-err', 'Network error. Try again.')); })
-      .finally(function () { btn.disabled = false; btn.textContent = 'Scan my site'; });
+      .finally(function () { btn.disabled = !form.consent.checked; btn.textContent = 'Scan my site'; });
   });
 })();

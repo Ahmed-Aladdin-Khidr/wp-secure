@@ -1,7 +1,7 @@
 <?php
 // Seeds pages, posts, plans and menu. Run: wp eval-file /seed/seed.php
 function wps_page( $slug, $title, $content ) {
-	$ex = array( 'services' => 'Audit, hardening and monthly care: three ways to get your site safe and keep it that way.', 'pricing' => 'Starting prices. You get a fixed quote before any work starts.', 'scanner' => 'Nine passive checks on what anyone can see from outside, with a severity and a fix for each finding.', 'about' => 'A WordPress security service built by Ahmed Aladdin.', 'contact' => 'Tell me about your site. I reply within one business day.', 'privacy' => 'What we store, why, and how to have it deleted.', 'account' => 'Save your scans and get alerts when your score drops.', 'methodology' => 'Every check, how it works and where its limits are.', 'blog' => 'Practical WordPress security guides.' );
+	$ex = array( 'services' => 'Audit, hardening and monthly care: three ways to get your site safe and keep it that way.', 'pricing' => 'Starting prices. You get a fixed quote before any work starts.', 'scanner' => 'Passive checks across 12 areas, a grade and the top fixes for your site. Free, no login.', 'about' => 'A WordPress security service built by Ahmed Aladdin.', 'contact' => 'Tell me about your site. I reply within one business day.', 'privacy' => 'What we store, why, and how to have it deleted.', 'account' => 'Save your scans and get alerts when your score drops.', 'methodology' => 'Every check, how it works and where its limits are.', 'blog' => 'Practical WordPress security guides.' );
 	add_post_type_support( 'page', 'excerpt' );
 	$p = get_page_by_path( $slug );
 	$a = array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $title, 'post_content' => $content, 'post_excerpt' => $ex[ $slug ] ?? '' );
@@ -47,7 +47,7 @@ $art = '<div class="wps-art"><div class="wps-halo"></div><div class="wps-wind" a
 	. '<div class="wps-chip wps-glass c2"><span class="wps-gem ruby"></span>Users exposed via REST</div>'
 	. '<div class="wps-chip wps-glass c3"><span class="wps-gem amber"></span>Version in meta tag</div></div>';
 $home = wps_section(
-	wps_html( '<div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><div class="wps-tent-bottom" aria-hidden="true"></div><div class="wps-hero-grid"><div><span class="wps-kicker">' . $star . ' Your WordPress security genie</span><h1>Make a wish: <span class="wps-gt">scan your site</span> before attackers do.</h1><p class="wps-lead">Nine real checks on what anyone can see from outside, each with a severity and a clear fix. Then I can harden it for you, or you do it yourself.</p>' )
+	wps_html( '<div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><div class="wps-tent-bottom" aria-hidden="true"></div><div class="wps-hero-grid"><div><span class="wps-kicker">' . $star . ' Your WordPress security genie</span><h1>Make a wish: <span class="wps-gt">scan your site</span> before attackers do.</h1><p class="wps-lead">Real passive checks on what anyone can see from outside, each with a severity and a clear fix. Then I can harden it for you, or you do it yourself.</p>' )
 	. "<!-- wp:shortcode -->[wps_scanner]<!-- /wp:shortcode -->\n"
 	. wps_html( '<div class="wps-trust"><span>' . $star . 'Public signals only</span><span>' . $star . 'A fix for every finding</span><span>' . $star . 'Open-source scanner</span></div></div>' . $art . '</div>' ),
 	'', 'wps-hero'

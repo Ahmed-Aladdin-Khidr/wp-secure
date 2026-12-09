@@ -1,12 +1,21 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"3rem","bottom":"4rem","left":"1.5rem","right":"1.5rem"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="padding-top:3rem;padding-right:1.5rem;padding-bottom:4rem;padding-left:1.5rem"><!-- wp:post-title {"level":1} /-->
-<!-- wp:post-date {"style":{"color":{"text":"#5b6782"}}} /-->
-<!-- wp:post-content /-->
-<!-- wp:group {"className":"wps-card","layout":{"type":"constrained"}} -->
-<div class="wp-block-group wps-card"><!-- wp:paragraph -->
-<p><strong>Check your own site in 20 seconds.</strong> Our <a href="/scanner/">free scanner</a> reads the same public signals attackers do.</p>
-<!-- /wp:paragraph --></div>
+<!-- wp:group {"tagName":"section","className":"wps-hero wps-page-hero wps-post-hero","layout":{"type":"constrained","contentSize":"880px"}} -->
+<section class="wp-block-group wps-hero wps-page-hero wps-post-hero"><!-- wp:html --><div class="wps-stars"></div><div class="wps-stars s2"></div><div class="wps-moon"></div><!-- /wp:html -->
+<!-- wp:post-terms {"term":"category","textAlign":"center","className":"wps-chip-cat"} /-->
+<!-- wp:post-title {"level":1,"textAlign":"center"} /-->
+<!-- wp:group {"className":"wps-meta","layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-group wps-meta"><!-- wp:post-date /--><!-- wp:shortcode -->[wps_readtime]<!-- /wp:shortcode --></div>
+<!-- /wp:group -->
+<!-- wp:html --><div class="wps-tent-bottom" aria-hidden="true"></div><!-- /wp:html --></section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"main","className":"wps-page-main wps-post-main","layout":{"type":"default"}} -->
+<main class="wp-block-group wps-page-main wps-post-main"><!-- wp:post-featured-image {"aspectRatio":"16/9","sizeSlug":"large","className":"wps-post-feature"} /-->
+<!-- wp:shortcode -->[wps_toc]<!-- /wp:shortcode -->
+<!-- wp:post-content {"layout":{"type":"default"}} /-->
+<!-- wp:shortcode -->[wps_author]<!-- /wp:shortcode -->
+<!-- wp:shortcode -->[wps_related]<!-- /wp:shortcode -->
+<!-- wp:group {"className":"wps-cta-band","layout":{"type":"constrained"}} -->
+<div class="wp-block-group wps-cta-band"><!-- wp:html --><h2>Check your own site</h2><p>The free scanner reads the same public signals attackers do.</p><p><a class="wps-btn" href="/scanner/">Scan my site</a> <a class="wps-btn wps-btn-ghost" href="/contact/">Ask Ahmed</a></p><!-- /wp:html --></div>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

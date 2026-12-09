@@ -541,13 +541,17 @@ final class WPS_Scanner {
 	public function shortcode( $atts ) {
 		$a = shortcode_atts( array( 'cta' => '/pricing/', 'privacy' => '/privacy/' ), $atts );
 		wp_enqueue_style( 'wps-scanner', plugins_url( 'assets/scanner.css', __FILE__ ), array(), '0.1.0' );
-		wp_enqueue_script( 'wps-scanner', plugins_url( 'assets/scanner.js', __FILE__ ), array(), '0.1.0', true );
+		wp_enqueue_script( 'wps-scanner', plugins_url( 'assets/scanner.js', __FILE__ ), array(), '0.4.0', true );
 		wp_localize_script( 'wps-scanner', 'WPS', array( 'endpoint' => esc_url_raw( rest_url( 'wps/v1/scan' ) ), 'cta' => esc_url( $a['cta'] ), 'quota' => esc_url_raw( rest_url( 'wps/v1/quota' ) ), 'nonce' => wp_create_nonce( 'wp_rest' ) ) );
-		return '<div class="wps-scan"><form class="wps-form" novalidate><label for="wps-url">Your site address</label>'
-			. '<div class="wps-row"><input id="wps-url" name="url" type="text" inputmode="url" placeholder="example.com" maxlength="253" required>'
-			. '<button type="submit">Scan my site</button></div>'
-			. '<label for="wps-email" class="wps-sm">Email (optional, for the report and a follow-up)</label><input id="wps-email" name="email" type="email" maxlength="190" class="wps-email">'
-			. '<label class="wps-consent"><input type="checkbox" name="consent" required> I own this site or am authorised to test it. I understand the result is stored and may be used to contact me. <a href="' . esc_url( $a['privacy'] ) . '">Privacy</a></label><p class="wps-note">Public signals only: we read what any visitor can see. <span class="wps-left"></span></p></form>'
+		$ic = esc_url( get_theme_file_uri( 'assets/icons.svg' ) );
+		return '<div class="wps-scan wps-wide"><form class="wps-form wps-card wps-scan-card" novalidate data-m="descend">'
+			. '<label for="wps-url" class="screen-reader-text">Your site address</label>'
+			. '<div class="wps-pill"><svg class="wps-fico" aria-hidden="true"><use href="' . $ic . '#lamp"/></svg><input id="wps-url" name="url" type="text" inputmode="url" placeholder="yoursite.com" maxlength="253" required>'
+			. '<button type="submit" class="wps-btn" disabled>Scan my site</button></div>'
+			. '<div class="wps-field wps-float wps-email-row"><svg class="wps-fico" aria-hidden="true"><use href="' . $ic . '#key"/></svg><input id="wps-email" name="email" type="email" maxlength="190" placeholder=" "><label for="wps-email">Email for the report <em class="wps-tag">optional</em></label></div>'
+			. '<label class="wps-consent"><input type="checkbox" name="consent" required><span class="wps-tick" aria-hidden="true"></span><span>I own this site or may test it.<br>The result is stored. <a href="' . esc_url( $a['privacy'] ) . '">Privacy</a></span></label>'
+			. '<p class="wps-hint" aria-live="polite">Tick the box to start the scan.</p>'
+			. '<p class="wps-quota"><span class="wps-left wps-badge-pill"></span> <a href="/account/" class="wps-more">Get 20/day free</a></p></form>'
 			. '<div class="wps-out" aria-live="polite"></div></div>';
 	}
 }

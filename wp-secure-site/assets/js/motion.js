@@ -20,6 +20,10 @@
         if (el.dataset.m) return; el.dataset.m = g[1]; el.style.setProperty('--d', (i % 6) * 110 + 'ms'); io.observe(el);
       });
     });
+    document.querySelectorAll('[data-m]:not(.m-in)').forEach(function (el) {
+      if (!el.style.getPropertyValue('--d')) { var sib = el.parentElement ? [].indexOf.call(el.parentElement.querySelectorAll(':scope>[data-m]'), el) : 0; el.style.setProperty('--d', Math.max(0, sib) * 90 + 'ms'); }
+      io.observe(el);
+    });
   }
   // Ask the Genie FAQ
   document.querySelectorAll('.wps-faq details').forEach(function (d) {
