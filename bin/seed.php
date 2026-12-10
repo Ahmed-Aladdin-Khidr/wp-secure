@@ -1,5 +1,7 @@
 <?php
 // Seeds pages, posts, plans and menu. Run: wp eval-file /seed/seed.php
+// Content has inline SVG (icons, hero lamp): without this, kses strips it when no admin user is set (live run, 10 Dec).
+kses_remove_filters();
 function wps_page( $slug, $title, $content ) {
 	$ex = array( 'services' => 'Audit, hardening and monthly care: three ways to get your site safe and keep it that way.', 'pricing' => 'Starting prices. You get a fixed quote before any work starts.', 'scanner' => 'Passive checks across 12 areas, a grade and the top fixes for your site. Free, no login.', 'about' => 'A WordPress security service built by Ahmed Aladdin.', 'contact' => 'Tell me about your site. I reply within one business day.', 'privacy' => 'What we store, why, and how to have it deleted.', 'account' => 'Save your scans and get alerts when your score drops.', 'methodology' => 'Every check, how it works and where its limits are.', 'blog' => 'Practical WordPress security guides.' );
 	add_post_type_support( 'page', 'excerpt' );
