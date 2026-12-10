@@ -50,6 +50,7 @@ add_action( 'wp_head', function () {
 		. ( $gtm
 			? ( $uid ? "dataLayer.push({user_id:'" . esc_js( $uid ) . "'});" : '' ) . "window.wpsTrack=function(e,p){p=p||{};p.event=e;if(window.wpsUid)p.user_id=window.wpsUid;dataLayer.push(p);};"
 			: "gtag('js',new Date());gtag('config','" . esc_js( $ga ) . "'" . ( $uid ? ",{user_id:'" . esc_js( $uid ) . "'}" : '' ) . ");window.wpsTrack=function(e,p){p=p||{};if(window.wpsUid){p.user_id=window.wpsUid;gtag('set',{user_id:window.wpsUid});}gtag('event',e,p);};" )
+		. preg_replace( '#\s*/\*.*?\*/\s*#s', '', (string) file_get_contents( __DIR__ . '/ap-session.js' ) )
 		. "window.wpsCid=function(){var m=document.cookie.match(/_ga=GA\\d\\.\\d\\.(\\d+\\.\\d+)/);return m?m[1]:'';};"
 		. "document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-cta],.wp-block-button__link');if(a)wpsTrack('cta_click',{cta_text:(a.dataset.cta||a.textContent||'').trim().slice(0,60),link_url:a.href||''});});</script>\n";
 	if ( $gtm ) {
