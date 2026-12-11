@@ -46,11 +46,13 @@ add_action( 'wp_head', function () {
 	$uid = wps_ga_uid();
 	echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
 		. "gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});try{var c=(location.search.match(/[?&]utm_content=(c\\d{1,5})(?:&|\$)/i)||[])[1];if(c)localStorage.setItem('ap_cid',c.toLowerCase());c=localStorage.getItem('ap_cid');if(c)gtag('set','user_properties',{contact_id:c});}catch(e){}"
+		. ( $ga ? preg_replace( '#\s*/\*.*?\*/\s*#s', '', (string) file_get_contents( __DIR__ . '/ap-gtag-bridge.js' ) ) : '' )
 		. "window.wpsUid='" . esc_js( $uid ) . "';"
 		. ( $gtm
-			? ( $uid ? "dataLayer.push({user_id:'" . esc_js( $uid ) . "'});" : '' ) . "window.wpsTrack=function(e,p){p=p||{};p.event=e;if(window.wpsUid)p.user_id=window.wpsUid;dataLayer.push(p);};"
+			? ( $uid ? "dataLayer.push({user_id:'" . esc_js( $uid ) . "'});" : '' ) . "window.wpsTrack=function(e,p){p=p||{};if(window.wpsUid)p.user_id=window.wpsUid;gtag('event',e,p);};"
 			: "gtag('js',new Date());gtag('config','" . esc_js( $ga ) . "'" . ( $uid ? ",{user_id:'" . esc_js( $uid ) . "'}" : '' ) . ");window.wpsTrack=function(e,p){p=p||{};if(window.wpsUid){p.user_id=window.wpsUid;gtag('set',{user_id:window.wpsUid});}gtag('event',e,p);};" )
 		. preg_replace( '#\s*/\*.*?\*/\s*#s', '', (string) file_get_contents( __DIR__ . '/ap-session.js' ) )
+		. ( $ga ? "gtag('event','page_view',{send_to:'" . esc_js( $ga ) . "'});" : '' )
 		. "window.wpsCid=function(){var m=document.cookie.match(/_ga=GA\\d\\.\\d\\.(\\d+\\.\\d+)/);return m?m[1]:'';};"
 		. "document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-cta],.wp-block-button__link');if(a)wpsTrack('cta_click',{cta_text:(a.dataset.cta||a.textContent||'').trim().slice(0,60),link_url:a.href||''});});</script>\n";
 	if ( $gtm ) {
